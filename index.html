@@ -1,0 +1,2144 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>in-ADM Blockchain Solutions - Interactive Demo</title>
+    <!-- Tailwind CSS stable CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'background-dark': 'var(--background-dark)',
+              'deep-navy': 'var(--deep-navy)',
+              'slate-surface': 'var(--slate-surface)',
+              'brand-primary': 'var(--brand-primary)',
+              'brand-primary-light': 'var(--brand-primary-light)',
+              'cyber-cyan': 'var(--cyber-cyan)',
+              'ledger-blue': 'var(--ledger-blue)',
+              'neutral-text': 'var(--neutral-text)',
+              'text-variant': 'var(--text-variant)',
+              'surface-container-low': 'var(--surface-container-low)',
+              'surface-container-lowest': 'var(--surface-container-lowest)',
+              'surface-container-high': 'var(--surface-container-high)',
+              'surface-container-highest': 'var(--surface-container-highest)',
+              'line-variant': 'var(--line-variant)',
+            }
+          }
+        }
+      }
+    </script>
+    <!-- Google Fonts: Plus Jakarta Sans & Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      :root {
+        --background-dark: #F8FAFC;
+        --deep-navy: #0F172A;
+        --slate-surface: #FFFFFF;
+        --brand-primary: #3B82F6;
+        --brand-primary-light: #1D4ED8;
+        --cyber-cyan: #0EA5E9;
+        --ledger-blue: #1D4ED8;
+        --neutral-text: #0F172A;
+        --text-variant: #475569;
+        --surface-container-low: #F1F5F9;
+        --surface-container-lowest: #F8FAFC;
+        --surface-container-high: #E2E8F0;
+        --surface-container-highest: #CBD5E1;
+        --line-variant: #E2E8F0;
+      }
+
+      html[data-theme="cosmic-dark"] {
+        --background-dark: #090D1A;
+        --deep-navy: #0F172A;
+        --slate-surface: #131B2E;
+        --brand-primary: #3B82F6;
+        --brand-primary-light: #60A5FA;
+        --cyber-cyan: #22D3EE;
+        --ledger-blue: #2563EB;
+        --neutral-text: #F8FAFC;
+        --text-variant: #94A3B8;
+        --surface-container-low: #0F172A;
+        --surface-container-lowest: #05070F;
+        --surface-container-high: #1D2433;
+        --surface-container-highest: #334155;
+        --line-variant: #1E293B;
+      }
+
+      /* Overrides to ensure text and titles are visible and contrasted in Cosmic Dark mode */
+      html[data-theme="cosmic-dark"] .text-slate-900,
+      html[data-theme="cosmic-dark"] .text-slate-800,
+      html[data-theme="cosmic-dark"] .text-slate-700,
+      html[data-theme="cosmic-dark"] .text-slate-950,
+      html[data-theme="cosmic-dark"] .text-neutral-900,
+      html[data-theme="cosmic-dark"] h1,
+      html[data-theme="cosmic-dark"] h2,
+      html[data-theme="cosmic-dark"] h3,
+      html[data-theme="cosmic-dark"] h4 {
+        color: var(--neutral-text) !important;
+      }
+      
+      html[data-theme="cosmic-dark"] .text-text-variant {
+        color: var(--text-variant) !important;
+      }
+
+      html[data-theme="cosmic-dark"] .bg-white {
+        background-color: var(--slate-surface) !important;
+      }
+
+      html[data-theme="cosmic-dark"] .bg-slate-50 {
+        background-color: var(--surface-container-low) !important;
+      }
+
+      html[data-theme="cosmic-dark"] input,
+      html[data-theme="cosmic-dark"] select,
+      html[data-theme="cosmic-dark"] textarea {
+        background-color: var(--surface-container-low) !important;
+        color: var(--neutral-text) !important;
+        border-color: var(--line-variant) !important;
+      }
+
+      html[data-theme="emerald-serene"] {
+        --background-dark: #F2FDF5;
+        --deep-navy: #064E3B;
+        --slate-surface: #FFFFFF;
+        --brand-primary: #10B981;
+        --brand-primary-light: #059669;
+        --cyber-cyan: #0EA5E9;
+        --ledger-blue: #047857;
+        --neutral-text: #064E3B;
+        --text-variant: #115E59;
+        --surface-container-low: #E6F4EA;
+        --surface-container-lowest: #F2FDF5;
+        --surface-container-high: #D1FAE5;
+        --surface-container-highest: #A7F3D0;
+        --line-variant: #D1FAE5;
+      }
+
+      body {
+        font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+        background-color: var(--background-dark);
+        color: var(--neutral-text);
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      .font-headline {
+        font-family: 'Montserrat', sans-serif;
+      }
+      .font-mono {
+        font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      }
+      .glass-card {
+        background: var(--slate-surface) !important;
+        border: 1px solid var(--line-variant) !important;
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03), 0 10px 15px -3px rgba(0,0,0,0.03) !important;
+        color: var(--neutral-text) !important;
+        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+      }
+      .glass-card:hover {
+        transform: translateY(-3px);
+      }
+      .glow-cyan-hover:hover {
+        box-shadow: 0 10px 15px -3px rgba(14, 165, 233, 0.08) !important;
+        border-color: rgba(14, 165, 233, 0.3) !important;
+      }
+      .glow-primary-hover:hover {
+        box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.08) !important;
+        border-color: rgba(59, 130, 246, 0.3) !important;
+      }
+      .glow-blue-hover:hover {
+        box-shadow: 0 10px 15px -3px rgba(29, 78, 216, 0.08) !important;
+        border-color: rgba(29, 78, 216, 0.3) !important;
+      }
+       .active-nav {
+        color: var(--brand-primary) !important;
+        border-bottom: 2px solid var(--brand-primary) !important;
+      }
+
+      /* Theme-adaptable helper classes for cyber animations */
+      .anim-container-bg {
+        background-color: #0b1120 !important;
+      }
+      html[data-theme="clean-slate"] .anim-container-bg {
+        background-color: #f8fafc !important;
+      }
+      html[data-theme="emerald-serene"] .anim-container-bg {
+        background-color: #f2fdf5 !important;
+      }
+
+      .anim-coin-bg {
+        background-color: #0d1527 !important;
+      }
+      html[data-theme="clean-slate"] .anim-coin-bg {
+        background-color: #ffffff !important;
+      }
+      html[data-theme="emerald-serene"] .anim-coin-bg {
+        background-color: #ffffff !important;
+      }
+
+      .anim-card-overlay {
+        background-color: rgba(9, 13, 26, 0.72) !important;
+        color: #ffffff !important;
+      }
+      html[data-theme="clean-slate"] .anim-card-overlay {
+        background-color: rgba(255, 255, 255, 0.85) !important;
+        color: var(--neutral-text) !important;
+      }
+      html[data-theme="emerald-serene"] .anim-card-overlay {
+        background-color: rgba(242, 253, 245, 0.85) !important;
+        color: var(--neutral-text) !important;
+      }
+
+      .anim-ring-themed {
+        border-color: rgba(59, 130, 246, 0.3) !important;
+      }
+      html[data-theme="clean-slate"] .anim-ring-themed {
+        border-color: rgba(59, 130, 246, 0.6) !important;
+      }
+      html[data-theme="emerald-serene"] .anim-ring-themed {
+        border-color: rgba(16, 185, 129, 0.6) !important;
+      }
+
+      /* ========================================================================= */
+      /* CRITICAL DIRECTIVE: WHERE "Ready to lead on Web3?" IS WRITTEN,            */
+      /* MAKE THE BACKGROUND LIGHT GREEN WHEN IN DARK THEME (cosmic-dark).        */
+      /* ========================================================================= */
+      html[data-theme="cosmic-dark"] .web3-lead-box {
+        background: #d1fae5 !important; /* bg-emerald-100 (light green) */
+        background-image: none !important;
+        border-color: #34d399 !important; /* border-emerald-400 */
+      }
+
+      html[data-theme="cosmic-dark"] .web3-lead-box h2 {
+        color: #064e3b !important; /* text-emerald-900 */
+      }
+
+      html[data-theme="cosmic-dark"] .web3-lead-box p {
+        color: #065f46 !important; /* text-emerald-800 */
+      }
+
+      html[data-theme="cosmic-dark"] .web3-lead-box-glow {
+        background-color: transparent !important;
+        opacity: 0 !important;
+        display: none !important;
+      }
+
+      /* ========================================================================= */
+      /* TELEMETRY OVERLAY CARD: CHANGE THE LIGHT BG TO LIGHT GREEN IN DARK THEME   */
+      /* ========================================================================= */
+      html[data-theme="cosmic-dark"] .telemetry-overlay-box {
+        background-color: #d1fae5 !important; /* bg-emerald-100 (light green) */
+        background-image: none !important;
+        border-color: #34d399 !important; /* border-emerald-400 */
+      }
+
+      html[data-theme="cosmic-dark"] .telemetry-overlay-box .text-slate-900 {
+        color: #064e3b !important; /* text-emerald-900 */
+      }
+
+      html[data-theme="cosmic-dark"] .telemetry-overlay-box .text-slate-600,
+      html[data-theme="cosmic-dark"] .telemetry-overlay-box .text-text-variant {
+        color: #065f46 !important; /* text-emerald-800 */
+      }
+
+      /* ========================================================================= */
+      /* ACCORDION/FAQ DETAILS BACKGROUND: MAKE IT TRANSPARENT IN DARK THEME         */
+      /* ========================================================================= */
+      html[data-theme="cosmic-dark"] .faq-answer-box {
+        background-color: transparent !important;
+        background-image: none !important;
+      }
+
+      /* ========================================================================= */
+      /* PORTFOLIO SHOWCASE PANEL: CHANGE THE LIGHT BG TO LIGHT GREEN IN DARK THEME*/
+      /* ========================================================================= */
+      html[data-theme="cosmic-dark"] .portfolio-showcase-box {
+        background-color: #d1fae5 !important; /* bg-emerald-100 (light green) */
+        background-image: none !important;
+        border-color: #34d399 !important; /* border-emerald-400 */
+      }
+
+      html[data-theme="cosmic-dark"] .portfolio-showcase-box h3,
+      html[data-theme="cosmic-dark"] .portfolio-showcase-box h3 * {
+        color: #064e3b !important; /* text-emerald-900 */
+      }
+
+      html[data-theme="cosmic-dark"] .portfolio-showcase-box p,
+      html[data-theme="cosmic-dark"] .portfolio-showcase-box .text-text-variant {
+        color: #065f46 !important; /* text-emerald-800 */
+      }
+
+      /* Specific overrides for the dark card grids inside the showcase to be readable (white text) */
+      html[data-theme="cosmic-dark"] .portfolio-showcase-box .bg-white p,
+      html[data-theme="cosmic-dark"] .portfolio-showcase-box .bg-white .text-text-variant,
+      html[data-theme="cosmic-dark"] .portfolio-showcase-box .bg-white h4,
+      html[data-theme="cosmic-dark"] .portfolio-showcase-box .bg-white h4 * {
+        color: #ffffff !important;
+      }
+
+      html[data-theme="cosmic-dark"] .portfolio-showcase-box button {
+        border-color: #34d399 !important;
+        color: #064e3b !important;
+      }
+
+      html[data-theme="cosmic-dark"] .portfolio-showcase-box button:hover {
+        background-color: #a7f3d0 !important; /* bg-emerald-200 */
+      }
+
+      /* ========================================================================= */
+      /* ACTIVE METHODOLOGY STEP: MAKE THE BG LIGHT GREEN IN THE DARK THEME         */
+      /* ========================================================================= */
+      html[data-theme="cosmic-dark"] .methodology-active-step {
+        background-color: #d1fae5 !important; /* bg-emerald-100 (light green) */
+        background-image: none !important;
+        border-color: #34d399 !important; /* border-emerald-400 */
+      }
+
+      html[data-theme="cosmic-dark"] .methodology-active-step h4,
+      html[data-theme="cosmic-dark"] .methodology-active-step h4 * {
+        color: #064e3b !important; /* text-emerald-900 */
+      }
+
+      html[data-theme="cosmic-dark"] .methodology-active-step p,
+      html[data-theme="cosmic-dark"] .methodology-active-step .text-text-variant {
+        color: #065f46 !important; /* text-emerald-800 */
+      }
+    </style>
+  <script src="/_aistudio-iframe.js"></script></head>
+  <body class="min-h-screen flex flex-col justify-between antialiased">
+
+    <!-- 1. HEADER NAVIGATION -->
+    <header id="top-nav-bar" class="fixed top-0 left-0 w-full z-40 bg-slate-surface/85 backdrop-blur-xl border-b border-line-variant h-20 text-neutral-text transition-all">
+      <div class="max-w-7xl mx-auto px-4 md:px-12 flex justify-between items-center h-full">
+        <!-- Logo -->
+        <div onclick="switchTab('consulting')" class="flex items-center gap-2 cursor-pointer group">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-tr from-brand-primary to-cyber-cyan p-0.5 flex items-center justify-center transition-transform group-hover:scale-105 duration-300">
+            <div class="w-full h-full bg-slate-surface rounded-[7px] flex items-center justify-center">
+              <i data-lucide="shield-check" class="w-5 h-5 text-cyber-cyan group-hover:text-brand-primary transition-colors"></i>
+            </div>
+          </div>
+          <span class="font-headline text-2xl font-bold tracking-tight text-neutral-text">
+            in-ADM<span class="text-brand-primary font-light">.</span>
+          </span>
+        </div>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center space-x-1" id="desktop-nav">
+          <button onclick="switchTab('consulting')" id="nav-consulting" class="px-4 py-2 text-sm font-medium transition-all duration-300 relative rounded-md active-nav text-brand-primary" data-t="navConsulting">Home</button>
+          <button onclick="switchTab('about')" id="nav-about" class="px-4 py-2 text-sm font-medium transition-all duration-300 relative rounded-md text-text-variant hover:text-brand-primary" data-t="navAbout">Quem Somos</button>
+          <button onclick="switchTab('help')" id="nav-help" class="px-4 py-2 text-sm font-medium transition-all duration-300 relative rounded-md text-text-variant hover:text-brand-primary" data-t="navHelp">Ajuda</button>
+          <button onclick="switchTab('contact')" id="nav-contact" class="px-4 py-2 text-sm font-medium transition-all duration-300 relative rounded-md text-text-variant hover:text-brand-primary" data-t="navContact">Contato</button>
+        </nav>
+
+        <!-- Action Controls -->
+        <div class="hidden md:flex items-center gap-4">
+          <!-- Theme Dropdown Switcher -->
+          <div class="relative">
+            <button id="demo-theme-toggle" onclick="toggleThemeDropdown()" class="flex items-center gap-1.5 px-3 py-1.5 border border-line-variant hover:border-brand-primary rounded-lg text-xs font-semibold text-text-variant hover:text-neutral-text transition-all bg-slate-surface active:scale-95 cursor-pointer">
+              <i data-lucide="palette" class="w-3.5 h-3.5 text-cyber-cyan"></i>
+              <span id="theme-indicator-text">Ecomint</span>
+            </button>
+            <div id="demo-theme-dropdown" class="hidden absolute right-0 mt-2 w-42 rounded-xl bg-slate-surface border border-line-variant p-1 shadow-2xl z-50 text-neutral-text">
+              <button onclick="setTheme('clean-slate'); toggleThemeDropdown();" class="flex items-center gap-2 w-full px-3 py-2 text-xs hover:bg-surface-container-low rounded-lg transition-colors text-left font-semibold cursor-pointer">
+                <i data-lucide="sun" class="w-3.5 h-3.5 text-amber-500"></i>
+                <span>Sleek Light</span>
+              </button>
+              <button onclick="setTheme('cosmic-dark'); toggleThemeDropdown();" class="flex items-center gap-2 w-full px-3 py-2 text-xs hover:bg-surface-container-low rounded-lg transition-colors text-left font-semibold cursor-pointer">
+                <i data-lucide="moon" class="w-3.5 h-3.5 text-blue-400"></i>
+                <span>Cosmic Dark</span>
+              </button>
+              <button onclick="setTheme('emerald-serene'); toggleThemeDropdown();" class="flex items-center gap-2 w-full px-3 py-2 text-xs hover:bg-surface-container-low rounded-lg transition-colors text-left font-semibold cursor-pointer">
+                <i data-lucide="leaf" class="w-3.5 h-3.5 text-emerald-500"></i>
+                <span>Ecomint</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Language Toggle Button -->
+          <button onclick="toggleLanguage()" class="flex items-center gap-1.5 px-3 py-1.5 border border-line-variant hover:border-brand-primary rounded-lg text-xs font-semibold text-text-variant hover:text-neutral-text transition-all bg-slate-surface active:scale-95 cursor-pointer">
+            <i data-lucide="globe" class="w-3.5 h-3.5 text-cyber-cyan"></i>
+            <span id="lang-indicator">EN</span>
+            <span class="text-[10px] text-text-variant/70 font-mono">(<span id="lang-tag">PT</span>)</span>
+          </button>
+
+          <!-- Call to Action Trigger -->
+          <button onclick="switchTab('contact')" class="bg-brand-primary text-slate-900 font-headline text-xs font-bold px-5 py-2.5 rounded-lg hover:bg-brand-primary-light hover:text-white transition-all shadow-md shadow-brand-primary/10 cursor-pointer" data-t="getStarted">
+            Get Started
+          </button>
+        </div>
+
+        <!-- Mobile controls -->
+        <div class="flex md:hidden items-center gap-2">
+          <!-- Mobile Theme toggle -->
+          <button onclick="mobileToggleTheme()" class="p-2 border border-line-variant rounded-lg text-text-variant bg-slate-surface flex items-center justify-center cursor-pointer" title="Toggle theme">
+            <i data-lucide="palette" class="w-4 h-4 text-cyber-cyan"></i>
+          </button>
+
+          <!-- Mobile Language selector -->
+          <button onclick="toggleLanguage()" class="p-2 border border-line-variant rounded-lg text-text-variant bg-slate-surface flex items-center cursor-pointer">
+            <i data-lucide="globe" class="w-4 h-4 text-cyber-cyan"></i>
+            <span class="text-xs ml-1 font-bold" id="mobile-lang-tag">PT</span>
+          </button>
+
+          <!-- Hamburguer Icon -->
+          <button onclick="toggleMobileMenu()" class="p-2 border border-line-variant rounded-lg text-text-variant hover:text-neutral-text bg-slate-surface cursor-pointer">
+            <i data-lucide="menu" id="mobile-menu-icon" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Panel -->
+      <div id="mobile-nav-panel" class="hidden absolute top-20 left-0 w-full bg-slate-surface border-b border-line-variant z-40 overflow-hidden flex flex-col px-6 py-6 space-y-4 shadow-2xl text-neutral-text">
+        <button onclick="switchTab('consulting'); toggleMobileMenu();" class="w-full text-left py-2.5 px-4 rounded-lg text-base font-semibold text-brand-primary bg-brand-primary/10" data-t="navConsulting">Home</button>
+        <button onclick="switchTab('about'); toggleMobileMenu();" class="w-full text-left py-2.5 px-4 rounded-lg text-base font-semibold text-text-variant hover:bg-surface-container-low" data-t="navAbout">Quem Somos</button>
+        <button onclick="switchTab('help'); toggleMobileMenu();" class="w-full text-left py-2.5 px-4 rounded-lg text-base font-semibold text-text-variant hover:bg-surface-container-low" data-t="navHelp">Ajuda</button>
+        <button onclick="switchTab('contact'); toggleMobileMenu();" class="w-full text-left py-2.5 px-4 rounded-lg text-base font-semibold text-text-variant hover:bg-surface-container-low" data-t="navContact">Contato</button>
+        <div class="pt-4 border-t border-line-variant flex flex-col gap-2">
+          <button onclick="switchTab('contact'); toggleMobileMenu();" class="w-full text-center bg-brand-primary text-slate-900 font-headline text-sm font-bold py-3 rounded-lg flex items-center justify-center gap-2 shadow-lg" data-t="getStarted">
+            Get Started
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN VIEWPORT CONTAINER -->
+    <main class="max-w-7xl mx-auto px-4 md:px-12 pt-32 flex-grow w-full relative z-10" id="main-viewport">
+
+      <!-- ==================== TAB 1: CONSULTORIA / HOME ==================== -->
+      <section id="view-consulting" class="tab-content block space-y-24">
+        <!-- Hero Grid Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center" id="hero-section">
+          <!-- Text panel -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-primary/10 border border-brand-primary/20 text-brand-primary font-mono text-xs uppercase tracking-widest">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 animate-pulse text-brand-primary"></i>
+              <span data-t="homeHeroBadge">Consultoria Estratégica</span>
+            </div>
+            
+            <h1 class="font-headline text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-[1.1] tracking-tight">
+              <span data-t="homeHeroTitle">Soluções </span>
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-cyber-cyan italic font-semibold" data-t="homeHeroTitleHighlight">
+                Blockchain
+              </span>
+              <br class="hidden sm:inline" /> para o Futuro Digital.
+            </h1>
+            
+            <p class="text-base sm:text-lg text-text-variant max-w-xl leading-relaxed" data-t="homeHeroSub">
+              Aceleramos sua transição para a economia descentralizada com expertise técnica e visão de mercado. Segurança, inovação e eficiência em cada bloco.
+            </p>
+
+            <div class="flex flex-wrap gap-4 pt-4">
+              <button onclick="switchTab('contact')" class="bg-brand-primary text-slate-900 font-headline text-sm font-bold px-8 py-4 rounded-xl flex items-center gap-2 hover:bg-brand-primary-light hover:text-white hover:shadow-[0_0_25px_rgba(59,130,246,0.3)] transition-all group hover:scale-[1.02] active:scale-[0.98]">
+                <span data-t="btnConsultation">Agendar Consultoria</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+              </button>
+
+              <button onclick="togglePortfolio()" class="border-2 border-cyber-cyan text-cyber-cyan bg-white/5 font-headline text-sm font-bold px-8 py-4 rounded-xl hover:bg-cyber-cyan/5 transition-all hover:scale-[1.02] active:scale-[0.98]" data-t="btnPortfolio">
+                Ver Portfólio
+              </button>
+            </div>
+          </div>
+
+          <!-- Abstract Hologram Spheres -->
+          <div class="lg:col-span-5 h-full flex justify-center lg:justify-end">
+            <div class="relative w-full max-w-sm aspect-square rounded-[2rem] p-4 glass-card border border-white/10 overflow-hidden shadow-2xl group">
+              <div class="absolute top-3 left-4 flex gap-1.5 z-10">
+                <div class="w-2.5 h-2.5 rounded-full bg-red-500/80"></div>
+                <div class="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></div>
+                <div class="w-2.5 h-2.5 rounded-full bg-green-500/80"></div>
+                <span class="text-[10px] text-slate-400 ml-2 font-mono">sec_contract_compiler.v3</span>
+              </div>
+              
+              <div class="w-full h-full rounded-2xl overflow-hidden relative">
+                <img 
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDb5phXJ4DSVUwMXCBTL39ka8mS-52wdDEtJxhpz-ve7nALkiuOntdjBMnv5HHkn0Tn9G0pXcztVzoo8615GwFnDwyViVOwaFXJbf_eftHG2eyWYOrBt-kCdkFUQrvXx9Lr8DpdAua3Ny0T2neYqQvoRfb54O4y5ydyX_o9EzMHmnq1TF4fpKu_5_oFBWSp90uuEYUMpm-1j8YXxjp9ak2vrvJ6WRU-bJkG2kMdWfvM7K4x1wBlSrONs_iV7GhSbOKcwnaS6eazBqk" 
+                  alt="Holographic Smart Contract Visualization" 
+                  class="w-full h-full object-cover opacity-85 transition-transform duration-700 group-hover:scale-[1.04]"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent"></div>
+
+                <!-- Micro tech nodes overlay -->
+                <div class="absolute bottom-4 left-4 right-4 bg-white/95 border border-slate-200 rounded-xl p-3 shadow-md telemetry-overlay-box">
+                  <div class="flex items-center gap-3">
+                    <div class="w-3 h-3 rounded-full bg-brand-primary animate-ping"></div>
+                    <div class="flex-1">
+                      <div class="flex justify-between items-center text-slate-900">
+                        <span class="text-xs font-bold text-slate-900">Mainnet compiler online</span>
+                        <i data-lucide="terminal" class="w-3.5 h-3.5 text-cyber-cyan"></i>
+                      </div>
+                      <span class="text-[10px] text-text-variant font-mono">gas_price: 18.2 Gwei | block: 20110394</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PORTFOLIO PRESET DETAILS -->
+        <div id="portfolio-showcase" class="hidden duration-300">
+          <div class="bg-gradient-to-r from-white via-slate-50 to-white border border-brand-primary/10 p-8 rounded-2xl relative shadow-md portfolio-showcase-box">
+            <div class="flex justify-between items-center mb-6">
+              <div>
+                <h3 class="font-headline text-2xl font-bold text-slate-900" id="portfolio-title-label">Demos & Portfólio Ativo</h3>
+                <p class="text-sm text-text-variant" id="portfolio-sub-label">Selecione e explore a maturidade dos nossos deploys.</p>
+              </div>
+              <button onclick="togglePortfolio()" class="p-1 px-3 border border-slate-200 rounded-lg hover:bg-slate-50 text-xs text-slate-700 font-bold transition-all">
+                X
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="projects-container-grid">
+              <!-- Rendered dynamically by javascript -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Services Grid Section -->
+        <div class="space-y-16">
+          <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+            <h2 class="font-headline text-3xl md:text-4xl font-extrabold text-slate-900" data-t="servicesTitle">
+              Nossos Serviços Especializados
+            </h2>
+            <div class="h-1 w-16 bg-brand-primary mx-auto rounded-full"></div>
+            <p class="text-sm sm:text-base text-text-variant leading-relaxed" data-t="servicesSub">
+              Oferecemos soluções completas em blockchain com foco em inovação, segurança e eficiência para impulsionar seu negócio digital.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="srv-cards-list">
+            <!-- Renders dynamically -->
+          </div>
+        </div>
+
+        <!-- Methodology Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center py-6">
+          <div class="lg:col-span-4 space-y-6">
+            <span class="text-brand-primary font-mono text-xs font-bold uppercase tracking-widest block" data-t="methodologyBadge">
+              Metodologia ADM
+            </span>
+            <h2 class="font-headline text-3xl font-extrabold text-slate-900 leading-tight" data-t="methodologyTitle">
+              Como Transformamos Sua Visão
+            </h2>
+            <p class="text-sm sm:text-base text-text-variant leading-relaxed" data-t="methodologySub">
+              Nosso processo é estruturado para garantir que cada projeto blockchain seja seguro, escalável e perfeitamente alinhado aos seus objetivos de negócio.
+            </p>
+
+            <div class="relative aspect-video rounded-xl overflow-hidden group shadow-lg border border-slate-250">
+              <img 
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBakWmdPUDvT1KQj5P7jlBMqE7dyPthmt-T6dKJgHV1pjyacNOQoj2Niv3HEhvhVIkv2ELkrcguIdCrhKLQJkD4u_APurAhcTQLfQeOvLad5nQ_U2KRiMpknOSlCmaPYTc0Ui-39PCP-2yTyzCBchlqxIJFcQs9wPse6QhHUie5aGZ5c8b4q_7_J_-9P8r6YDGkyv8ISCAGdhHDx5iKA70VeNLt8XR456DLtqtznjArJ8END6MACSiYlJEYyiUfDKmxK_bgwTIGDMA" 
+                alt="Corporate offices technical telemetry tracking" 
+                class="w-full h-full object-cover opacity-75 group-hover:scale-105 duration-700"
+                referrerPolicy="no-referrer"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent"></div>
+              <div class="absolute bottom-3 left-3 bg-slate-900/85 text-white flex items-center gap-1.5 px-2 py-1 rounded text-[10px] font-mono border border-slate-700">
+                <i data-lucide="database" class="w-3 h-3 text-brand-primary"></i>
+                <span>Auditing active: mainnet releases</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6" id="steps-container-grid">
+            <!-- Step cards compiled dynamically -->
+          </div>
+        </div>
+
+        <!-- Conversational Conversion Box -->
+        <div class="web3-lead-box relative rounded-[2.5rem] bg-gradient-to-b from-white to-slate-100 border border-slate-200 p-8 sm:p-12 overflow-hidden shadow-md">
+          <div class="web3-lead-box-glow absolute -bottom-24 -left-20 w-80 h-80 bg-cyber-cyan/10 rounded-full blur-[80px] pointer-events-none"></div>
+          <div class="web3-lead-box-glow absolute -top-24 -right-20 w-80 h-80 bg-brand-primary/10 rounded-full blur-[80px] pointer-events-none"></div>
+
+          <div class="relative z-10 text-center max-w-3xl mx-auto space-y-6">
+            <h2 class="font-headline text-3xl sm:text-4xl font-extrabold text-slate-900" data-t="ctaTitle">
+              Pronto para liderar na Web3?
+            </h2>
+            <p class="text-sm sm:text-base md:text-lg text-text-variant leading-relaxed" data-t="ctaSub">
+              Nossos especialistas estão prontos para desenhar a arquitetura blockchain que sua empresa precisa. Agende uma conversa gratuita hoje mesmo.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+              <button onclick="switchTab('contact')" class="bg-brand-primary text-slate-900 font-headline text-sm font-bold px-8 py-4 rounded-xl hover:bg-brand-primary-light hover:text-white hover:shadow-[0_0_20px_rgba(59,130,246,0.2)] transition-all flex items-center justify-center gap-2 cursor-pointer">
+                <i data-lucide="file-check" class="w-4 h-4"></i>
+                <span data-t="btnConsultation">Agendar Consultoria</span>
+              </button>
+
+              <button onclick="openWhatsappModal()" class="border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 font-headline text-sm font-bold px-8 py-4 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer">
+                <i data-lucide="message-square" class="w-4 h-4 text-brand-primary"></i>
+                <span data-t="btnWhatsapp">Falar no WhatsApp</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: QUEM SOMOS / ABOUT ==================== -->
+      <section id="view-about" class="tab-content hidden space-y-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-primary/10 border border-brand-primary/20 text-brand-primary font-mono text-xs uppercase tracking-widest">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-cyber-cyan animate-pulse"></i>
+              <span data-t="aboutBadge">Blockchain Expertise</span>
+            </div>
+
+            <h1 class="font-headline text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight">
+              <span data-t="aboutTitle">Nossa </span>
+              <span class="text-brand-primary italic font-semibold" data-t="aboutTitleHighlight">
+                Essência Digital.
+              </span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-text-variant max-w-xl leading-relaxed">
+              <span data-t="aboutSub">Somos arquitetos do novo amanhã, transformando a complexidade da Web3 em autoridade técnica e valor real para o seu negócio.</span>
+            </p>
+
+            <div class="border-l-4 border-brand-primary pl-4 space-y-2">
+              <span class="font-headline text-lg font-bold text-slate-900 block" data-t="visionTitle">Visão de Futuro</span>
+              <p class="text-[11px] font-mono text-slate-400">NODE_STATUS: LATENCY 14ms</p>
+              <p class="text-sm text-text-variant leading-relaxed" data-t="visionSub">
+                Na ADM, acreditamos que a tecnologia blockchain não é apenas uma ferramenta, mas a infraestrutura básica para uma sociedade mais transparente e eficiente. Nossa missão é desbravar as fronteiras da descentralização, entregando soluções que unem inovação tecnológica à segurança de investimentos reais.
+              </p>
+            </div>
+
+            <button onclick="toggleAboutStats()" class="text-xs bg-brand-primary/10 border border-brand-primary/20 rounded-lg px-4 py-2.5 text-slate-800 hover:text-slate-950 font-bold hover:bg-brand-primary/20 transition-all cursor-pointer flex items-center gap-1.5" data-t="btnDifferences">
+              Descubra nossos diferenciais
+            </button>
+          </div>
+
+          <div class="lg:col-span-5 w-full relative flex justify-center">
+            <div class="aspect-square w-full max-w-sm rounded-[2.5rem] bg-gradient-to-tr from-brand-primary to-cyber-cyan p-1 relative shadow-2xl overflow-hidden group">
+              <div class="absolute inset-0 z-0 anim-container-bg overflow-hidden">
+                <style>
+                  @keyframes pulseGlowDemo {
+                    0%, 100% { opacity: 0.15; transform: scale(0.95); }
+                    50% { opacity: 0.35; transform: scale(1.08); }
+                  }
+                  @keyframes orbitRevDemo {
+                    0% { transform: rotate(360deg); }
+                    100% { transform: rotate(0deg); }
+                  }
+                  @keyframes orbitClockDemo {
+                    0% { transform: rotate(0deg); }
+                    100% { transform: rotate(360deg); }
+                  }
+                  @keyframes floatCoinsDemo {
+                    0%, 100% { transform: translateY(0) rotate(0deg); }
+                    50% { transform: translateY(-10px) rotate(3deg); }
+                  }
+                  @keyframes pulseBeaconDemo {
+                    0%, 100% { transform: scale(1); opacity: 0.3; }
+                    50% { transform: scale(1.3); opacity: 0.7; }
+                  }
+                  .anim-glow-demo { animation: pulseGlowDemo 4s infinite ease-in-out; }
+                  .anim-orbit-rev-demo { animation: orbitRevDemo 14s infinite linear; }
+                  .anim-orbit-clock-demo { animation: orbitClockDemo 17s infinite linear; }
+                  .anim-float-demo { animation: floatCoinsDemo 5s infinite ease-in-out; }
+                  .anim-beacon-demo { animation: pulseBeaconDemo 2.5s infinite ease-in-out; }
+                </style>
+                <div class="absolute inset-0 opacity-15" style="background-image: radial-gradient(#3B82F6 1.5px, transparent 1.5px); background-size: 24px 24px;"></div>
+                <div class="absolute top-[35%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 rounded-full bg-brand-primary/20 blur-2xl anim-glow-demo"></div>
+                <div class="absolute top-[35%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full bg-cyber-cyan/15 blur-xl anim-glow-demo" style="animation-delay: 2s;"></div>
+                <div class="absolute top-[35%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-44 h-44 rounded-full border border-dashed anim-ring-themed anim-orbit-clock-demo"></div>
+                <div class="absolute top-[35%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-36 h-36 rounded-full border border-double anim-ring-themed anim-orbit-rev-demo"></div>
+                
+                <div class="absolute top-[35%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-full flex items-center justify-center anim-float-demo z-10">
+                  <div class="relative flex items-center justify-center">
+                    <div class="w-14 h-14 rounded-full bg-gradient-to-tr from-brand-primary to-cyber-cyan p-[2px] shadow-[0_0_15px_rgba(14,165,233,0.4)]">
+                      <div class="w-full h-full anim-coin-bg rounded-full flex items-center justify-center">
+                        <i data-lucide="shield" class="w-6 h-6 text-cyber-cyan animate-pulse"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="w-full h-full anim-card-overlay rounded-[2.3rem] p-8 flex flex-col justify-end relative z-10 transition-colors duration-350">
+                <div class="space-y-1">
+                  <span class="text-5xl lg:text-6xl font-extrabold block" id="counter-safety-demo" data-t="metricsTitle">99%</span>
+                  <span class="text-xs font-mono uppercase font-bold tracking-wider opacity-80" data-t="metricsSub">Segurança de Dados</span>
+                  <div class="h-0.5 w-12 bg-cyber-cyan mt-2"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="about-stats-drawer" class="hidden">
+          <div class="bg-white border border-slate-200 rounded-2xl p-6 grid grid-cols-1 md:grid-cols-3 gap-6 shadow-sm">
+            <div class="border-l-2 border-brand-primary pl-4 col-span-1">
+              <span class="text-2xl font-headline text-slate-900 block font-bold">100%</span>
+              <span class="text-xs sm:text-sm font-semibold text-cyber-cyan block mb-1">Custódia em Cold Storage</span>
+              <span class="text-xs text-text-variant">Todas chaves de contratos e multisig corporativas assinadas offline.</span>
+            </div>
+            <div class="border-l-2 border-cyber-cyan pl-4 col-span-1">
+              <span class="text-2xl font-headline text-slate-900 block font-bold">Verified</span>
+              <span class="text-xs sm:text-sm font-semibold text-cyber-cyan block mb-1">Auditoria Zero-Knowledge</span>
+              <span class="text-xs text-text-variant">Protocolos de criptografia e conformidade à prova de vazamento de segredos.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-12">
+          <div class="text-center max-w-xl mx-auto mb-12">
+            <h2 class="font-headline text-3xl font-extrabold text-slate-900" data-t="valuesTitle">Nossos Valores</h2>
+            <div class="h-1 w-16 bg-brand-primary mx-auto mt-4 rounded-full"></div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="values-grid-box">
+            <!-- Dynamic values rendered here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: AJUDA / SUPPORT ==================== -->
+      <section id="view-help" class="tab-content hidden space-y-24">
+        <div class="max-w-3xl space-y-6 relative">
+          <span class="font-mono text-xs font-bold text-brand-primary uppercase tracking-widest block" data-t="helpBadge">
+            Suporte ADM Blockchain
+          </span>
+          <h1 class="font-headline text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-6">
+            <span data-t="helpTitle">Central de </span>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-cyber-cyan italic font-semibold" data-t="helpTitleHighlight">
+              Ajuda
+            </span>
+          </h1>
+          <p class="text-base sm:text-lg text-text-variant max-w-2xl leading-relaxed">
+            <span data-t="helpSub">Encontre respostas rápidas sobre nossos serviços de blockchain, segurança de ativos e consultoria estratégica. Estamos aqui para garantir sua jornada Web3.</span>
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div onclick="selectHelpCategory('security')" class="glass-card p-6 rounded-2xl cursor-pointer select-none group glow-primary-hover border border-slate-200 active:scale-[0.98]" id="cat-security-card">
+            <div class="w-12 h-12 bg-brand-primary/10 rounded-lg flex items-center justify-center mb-6">
+              <i data-lucide="shield" class="w-6 h-6 text-brand-primary"></i>
+            </div>
+            <h3 class="font-headline text-base font-bold text-slate-900 mb-2">Segurança</h3>
+            <p class="text-xs sm:text-sm text-text-variant leading-relaxed">Protocolos de custódia, auditorias de smart contracts e proteção de ativos digitais.</p>
+          </div>
+
+          <div onclick="selectHelpCategory('tokenization')" class="glass-card p-6 rounded-2xl cursor-pointer select-none group glow-cyan-hover border border-slate-200 active:scale-[0.98]" id="cat-tokenization-card">
+            <div class="w-12 h-12 bg-cyber-cyan/10 rounded-lg flex items-center justify-center mb-6">
+              <i data-lucide="coins" class="w-6 h-6 text-cyber-cyan"></i>
+            </div>
+            <h3 class="font-headline text-base font-bold text-slate-900 mb-2">Tokenização</h3>
+            <p class="text-xs sm:text-sm text-text-variant leading-relaxed">Dúvidas sobre criação de ativos RWA, padrões ERC20 e emissão de tokens.</p>
+          </div>
+
+          <div onclick="selectHelpCategory('consulting')" class="glass-card p-6 rounded-2xl cursor-pointer select-none group glow-blue-hover border border-slate-200 active:scale-[0.98]" id="cat-consulting-card">
+            <div class="w-12 h-12 bg-brand-primary/10 rounded-lg flex items-center justify-center mb-6">
+              <i data-lucide="network" class="w-6 h-6 text-brand-primary"></i>
+            </div>
+            <h3 class="font-headline text-base font-bold text-slate-900 mb-2">Consultoria</h3>
+            <p class="text-xs sm:text-sm text-text-variant leading-relaxed">Integração de blockchain em modelos de negócios tradicionais.</p>
+          </div>
+        </div>
+
+        <div class="max-w-4xl mx-auto space-y-4">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-headline text-xl sm:text-2xl font-bold text-slate-900" data-t="faqTitle">Perguntas Frequentes</h2>
+            <button onclick="resetFAQFilters()" class="text-xs text-cyber-cyan font-semibold hover:underline hidden" id="reset-faq-filters-btn">Limpar tipo de filtro</button>
+          </div>
+
+          <div class="space-y-3" id="faq-accordions-frame">
+            <!-- FAQ items will render inside -->
+          </div>
+
+          <div class="hidden text-center p-12 bg-slate-200/50 border border-slate-300 rounded-2xl space-y-4" id="faq-empty-state">
+            <p class="text-sm text-text-variant">Nenhum item encontrado.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: CONTATO / CONTACT ==================== -->
+      <section id="view-contact" class="tab-content hidden space-y-16">
+        <div class="max-w-3xl space-y-4">
+          <span class="font-mono text-xs font-bold text-brand-primary uppercase tracking-widest block" data-t="contactBadge">Conexão Web3</span>
+          <h1 class="font-headline text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900">
+            <span data-t="contactTitle">Estreite a </span>
+            <span class="text-brand-primary italic font-semibold" data-t="contactTitleHighlight">Sua Relação</span>
+          </h1>
+          <p class="text-base sm:text-lg text-text-variant leading-relaxed" data-t="contactSub">
+            Compartilhe os detalhes da sua iniciativa. Nossa equipe técnica de engenharia está pronta para desenhar soluções eficientes e seguras.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start pt-4">
+          <div class="lg:col-span-7 glass-card p-6 sm:p-10 rounded-2xl border-white/10 shadow-2xl relative" id="contact-form-card">
+            
+            <form onsubmit="handleContactSubmit(event)" class="space-y-6" id="proposal-form">
+              <div class="space-y-2">
+                <label class="text-xs sm:text-sm font-semibold text-slate-900 font-headline">
+                  <span data-t="fieldName">Nome Completo</span> <span class="text-brand-primary">*</span>
+                </label>
+                <input type="text" id="form-name" required class="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 sm:p-4 text-xs sm:text-sm text-slate-900 outline-none focus:border-brand-primary" placeholder="Carlos Eduardo de Oliveira" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="space-y-2">
+                  <label class="text-xs sm:text-sm font-semibold text-slate-900 font-headline">
+                    <span data-t="fieldEmail">E-mail Corporativo</span> <span class="text-brand-primary">*</span>
+                  </label>
+                  <input type="email" id="form-email" required class="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 sm:p-4 text-xs sm:text-sm text-slate-900 outline-none focus:border-brand-primary" placeholder="carlos@empresa.com.br" />
+                </div>
+                <div class="space-y-2">
+                  <label class="text-xs sm:text-sm font-semibold text-slate-900 font-headline">
+                    <span data-t="fieldStage">Estágio do Projeto</span> <span class="text-brand-primary">*</span>
+                  </label>
+                  <select id="form-stage" required class="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 sm:p-4 text-xs sm:text-sm text-slate-900 outline-none focus:border-brand-primary cursor-pointer">
+                    <option value="" disabled selected>Selecione o estágio atual...</option>
+                    <option value="s1">Ideia inicial & Planejamento conceptual</option>
+                    <option value="s2">Design de arquitetura & MVP iniciado</option>
+                    <option value="s3">Produção / Expansão de infraestrutura existente</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <label class="text-xs sm:text-sm font-semibold text-slate-900 font-headline">
+                  <span data-t="fieldNetwork">Rede Blockchain Preferencial (ou Opcional)</span>
+                </label>
+                <input type="text" id="form-blockchain" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 sm:p-4 text-xs sm:text-sm text-slate-900 outline-none focus:border-brand-primary" placeholder="Ex: Ethereum, Polygon, Solana, Agnóstico..." />
+              </div>
+
+              <div class="space-y-2">
+                <label class="text-xs sm:text-sm font-semibold text-slate-900 font-headline">
+                  <span data-t="fieldMessage">Fale-nos sobre a sua visão / requisitos</span> <span class="text-brand-primary">*</span>
+                </label>
+                <textarea id="form-message" required rows="5" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 sm:p-4 text-xs sm:text-sm text-slate-900 outline-none focus:border-brand-primary resize-none" placeholder="Descreva as dores do seu modelo de negócios ou as metas do Smart Contract esperado..."></textarea>
+              </div>
+
+              <button type="submit" id="btn-submit-proposal" class="w-full bg-brand-primary text-slate-900 font-headline text-xs sm:text-sm font-bold py-4 rounded-xl hover:bg-brand-primary-light hover:text-white transition-all flex items-center justify-center gap-2 cursor-pointer">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span data-t="btnSend">Enviar Proposta Técnica</span>
+              </button>
+            </form>
+
+            <!-- Success screen -->
+            <div class="hidden text-center py-6 space-y-6" id="form-success-block">
+              <div class="w-16 h-16 bg-brand-primary/10 rounded-full flex items-center justify-center mx-auto text-brand-primary mb-4 border border-brand-primary/30">
+                <i data-lucide="check-circle" class="w-8 h-8"></i>
+              </div>
+              <h3 class="font-headline text-2xl font-bold text-slate-900">Proposta Enviada!</h3>
+              <p class="text-xs sm:text-sm text-text-variant max-w-md mx-auto">
+                Retornaremos nas próximas 12 horas.
+              </p>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 text-left space-y-3 max-w-md mx-auto">
+                <div class="font-mono text-[10px] text-slate-600">
+                  <div><strong>HASH:</strong> <span class="text-cyber-cyan" id="receipt-hash"></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Side support sidebar -->
+          <div class="lg:col-span-5 space-y-8">
+            <div class="glass-card p-6 sm:p-8 rounded-2xl border-white/10 space-y-4">
+              <h3 class="font-headline text-lg font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="clock" class="w-5 h-5 text-cyber-cyan"></i>
+                <span data-t="scheduleTitle">Horários e Resoluções</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-text-variant leading-relaxed" data-t="scheduleSub">
+                Nossos engenheiros estão de plantão de Segunda a Sexta, das 09:00 às 18:00 (UTC-3). Tempo de resposta assegurado por SLA corporativo para consultas prioritárias.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER CONTAINER -->
+    <footer id="corporate-footer" class="bg-deep-navy mt-32 relative py-12 sm:py-16 text-white text-opacity-80">
+      <div class="max-w-7xl mx-auto px-4 md:px-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        
+        <!-- About paragraph -->
+        <div class="md:col-span-4 lg:col-span-5 space-y-4">
+          <span class="font-headline text-2xl font-bold text-white tracking-tight">
+            in-ADM<span class="text-brand-primary">.</span>
+          </span>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-sm" data-t="footerTagline">
+            Especialistas em desenvolvimento blockchain e soluções digitais descentralizadas.
+          </p>
+        </div>
+
+        <!-- Navigation Columns -->
+        <div class="md:col-span-4 grid grid-cols-2 gap-4">
+          <div class="space-y-3">
+            <h4 class="font-headline text-xs font-bold uppercase tracking-wider text-white">Navegação</h4>
+            <div class="flex flex-col space-y-2 text-xs">
+              <button onclick="switchTab('consulting')" class="text-left text-slate-300 hover:text-brand-primary transition-colors cursor-pointer" data-t="navConsulting">Home</button>
+              <button onclick="switchTab('about')" class="text-left text-slate-300 hover:text-brand-primary transition-colors cursor-pointer" data-t="navAbout">Quem Somos</button>
+              <button onclick="switchTab('help')" class="text-left text-slate-300 hover:text-brand-primary transition-colors cursor-pointer" data-t="navHelp">Ajuda</button>
+              <button onclick="switchTab('contact')" class="text-left text-slate-300 hover:text-brand-primary transition-colors cursor-pointer" data-t="navContact">Contato</button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <h4 class="font-headline text-xs font-bold uppercase tracking-wider text-white" data-t="navLegal">Legal</h4>
+            <div class="flex flex-col space-y-2 text-xs text-slate-300">
+              <button onclick="openLegalModal('terms')" class="text-left hover:text-brand-primary transition-colors cursor-pointer" data-t="navTerms">Termos de Uso</button>
+              <button onclick="openLegalModal('hash')" class="text-left hover:text-brand-primary transition-colors cursor-pointer" data-t="navHash">Políticas de Hash</button>
+              <button onclick="openLegalModal('sla')" class="text-left hover:text-brand-primary transition-colors cursor-pointer flex items-center gap-1">
+                <span data-t="navSLA">SLA de Rede</span>
+                <i data-lucide="external-link" class="w-3 h-3 text-cyber-cyan"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Security lock badge column -->
+        <div class="md:col-span-3 flex flex-col items-start md:items-end gap-4 h-full justify-between">
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-brand-primary/20 text-xs font-bold text-white shadow-md">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-primary opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-primary"></span>
+            </span>
+            <span data-t="footerSecured">Secured by Ledger</span>
+          </div>
+
+          <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="p-3 bg-white/5 border border-white/10 hover:bg-brand-primary hover:text-slate-900 rounded-xl transition-all flex items-center justify-center cursor-pointer">
+            <i data-lucide="arrow-up" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 md:px-12 mt-12 pt-6 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-6 text-[11px] text-slate-400">
+        <span>&copy; <span id="footer-year">2026</span> <span data-t="footerRights">in-ADM Blockchain Solutions. Todos os direitos reservados.</span></span>
+        
+        <div class="flex flex-col items-center gap-2">
+          <a 
+            href="https://backoffice.aurum.foundation/u/5YTH2K"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:opacity-95 active:scale-98 transition-all shrink-0 max-w-[200px] sm:max-w-[240px] md:max-w-[280px] rounded-lg overflow-hidden border border-white/10 shadow-sm"
+          >
+            <svg viewBox="0 0 500 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+              <rect width="100%" height="100%" fill="#1D4ED8" />
+              <circle cx="450" cy="20" r="80" fill="#2563EB" opacity="0.3" />
+              <circle cx="50" cy="100" r="60" fill="#3B82F6" opacity="0.2" />
+              <g transform="translate(24, 28)">
+                <circle cx="32" cy="32" r="26" stroke="#FFFFFF" stroke-width="2.5" fill="#1E40AF" />
+                <path d="M22 45 L32 19 L42 45 M26 36 L38 36" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+              <text x="100" y="48" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="22" fill="#FFFFFF" letter-spacing="-0.5">The Crypto Bank</text>
+              <text x="100" y="74" font-family="system-ui, -apple-system, sans-serif" font-weight="500" font-size="19" fill="#FFFFFF" opacity="0.9" letter-spacing="-0.3">For A New Financial Era</text>
+              <text x="100" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#FFFFFF" opacity="0.75">Earn, spend and grow your wealth — anytime and anywhere.</text>
+            </svg>
+          </a>
+          <span class="text-[10px] text-white/60 tracking-wider font-mono text-center leading-none">
+            318 798 • 714 273 218 93 • 520 741 8 • 1891014 • 91877569818
+          </span>
+        </div>
+
+        <span class="font-mono">BUILD_VER: RPC_V4.1_SHA256_PROD</span>
+      </div>
+    </footer>
+
+    <!-- INTERACTIVE SERVICE DETAILS MODAL (HIDDEN BY DEFAULT) -->
+    <div id="service-details-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-md flex items-center justify-center p-4">
+      <div class="bg-white border border-slate-200 rounded-2xl max-w-2xl w-full p-8 relative shadow-2xl overflow-y-auto max-h-[85vh]">
+        <button onclick="closeServiceModal()" class="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-900 rounded-lg hover:bg-slate-100 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-14 h-14 bg-slate-100 rounded-xl flex items-center justify-center text-brand-primary text-slate-900" id="modal-service-icon-box">
+            <!-- Renders dynamically -->
+          </div>
+          <div>
+            <span class="text-[10px] font-mono uppercase text-brand-primary font-bold tracking-widest block" id="modal-service-tagline">
+              Blockchain Core Engineering
+            </span>
+            <h3 class="font-headline text-2xl font-bold text-slate-900" id="modal-service-title">
+              Service Name
+            </h3>
+          </div>
+        </div>
+
+        <div class="space-y-4 text-sm text-text-variant leading-relaxed">
+          <p class="font-semibold text-slate-900" id="modal-service-desc">
+            Technical short description.
+          </p>
+          <div class="h-px bg-slate-200 my-4"></div>
+          
+          <h4 class="font-headline font-bold text-cyber-cyan text-xs uppercase tracking-wider" id="modal-service-spec-title">
+            Especificação Técnica &amp; Arquitetura ADM
+          </h4>
+          
+          <p class="font-mono text-xs bg-slate-50 border border-slate-100 p-4 rounded-lg text-slate-700 whitespace-pre-line leading-relaxed" id="modal-service-rich">
+            Detail specs paragraph.
+          </p>
+        </div>
+
+        <div class="mt-8 flex justify-end gap-3">
+          <button onclick="closeServiceModal()" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold" id="modal-btn-cancel">
+            Voltar
+          </button>
+          <button onclick="triggerModalCTA()" class="px-5 py-2.5 bg-brand-primary text-slate-900 font-bold rounded-lg text-xs hover:bg-brand-primary-light shadow-lg cursor-pointer" id="modal-btn-action">
+            Iniciar Projeto
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- WHATSAPP FLOATING WIDGET & DIALOG MODAL -->
+    <div class="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-3" id="floating-whatsapp-layer">
+      <!-- Animated bubble alert recommendation -->
+      <div id="live-notification-bubble" class="bg-white border border-brand-primary/20 p-4 rounded-2xl shadow-xl max-w-xs flex gap-3 relative mr-2 transition-all">
+        <button onclick="dismissNotification()" class="absolute top-2.5 right-2.5 text-slate-400 hover:text-slate-800">
+          <i data-lucide="x" class="w-3.5 h-3.5"></i>
+        </button>
+        <div class="w-8 h-8 rounded-full bg-brand-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+          <i data-lucide="cpu" class="w-4 h-4 text-brand-primary"></i>
+        </div>
+        <div class="space-y-1 pr-4">
+          <h4 class="text-[11px] font-bold text-slate-900 uppercase tracking-wider">Suporte in-ADM</h4>
+          <p class="text-xs text-text-variant leading-relaxed" id="bubble-support-text">
+            Agende sua mentoria de 30 minutos em blockchain!
+          </p>
+          <button onclick="openWhatsappModal()" class="text-xs text-brand-primary font-bold hover:underline flex items-center gap-0.5 mt-1">
+            <span id="bubble-support-cta">Chamar</span> <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary trigger bubble -->
+      <button onclick="openWhatsappModal()" class="w-14 h-14 rounded-full bg-brand-primary text-slate-900 shadow-2xl flex items-center justify-center hover:scale-105 active:scale-90 transition-all relative group cursor-pointer" title="WhatsApp support channel">
+        <span class="absolute -top-1 -right-1 flex h-4 w-4">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyber-cyan opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-4 w-4 bg-cyber-cyan text-[9px] font-bold text-slate-950 justify-center items-center font-mono">1</span>
+        </span>
+        <i data-lucide="message-square" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- MAIN WHATSAPP DIALOG FLOW -->
+    <div id="whatsapp-flow-modal" class="hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden">
+        <!-- Header -->
+        <div class="bg-slate-50 p-4 flex items-center justify-between border-b border-slate-200">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-brand-primary to-cyber-cyan p-0.5">
+              <div class="w-full h-full bg-slate-900 rounded-full flex items-center justify-center font-bold text-xs text-white">in-ADM</div>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">in-ADM Blockchain Solutions</h3>
+              <div class="flex items-center gap-1.5 text-[10px] text-brand-primary font-semibold">
+                <span class="w-2 h-2 rounded-full bg-brand-primary animate-ping"></span>
+                <span id="wa-header-status">Online Agora (Suporte)</span>
+              </div>
+            </div>
+          </div>
+          <button onclick="closeWhatsappModal()" class="p-1 px-2 text-slate-400 hover:text-slate-800 text-xs">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="p-6 bg-slate-50 min-h-[160px] flex flex-col justify-end">
+          <div class="space-y-1 bg-white rounded-2xl rounded-tl-none p-4 border border-slate-250 max-w-[90%] self-start">
+            <p class="text-xs sm:text-sm text-slate-800 leading-relaxed" id="wa-chat-intro-msg">
+              Seja bem-vindo de volta! Como podemos otimizar seus processos digitais hoje? Você pode digitar uma mensagem direta e encaminhamos via WhatsApp!
+            </p>
+          </div>
+        </div>
+
+        <div class="p-4 bg-slate-100 border-t border-slate-200 space-y-3">
+          <input 
+            type="text" 
+            id="wa-user-msg-input"
+            class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2.5 text-xs sm:text-sm text-slate-800 outline-none focus:border-cyber-cyan focus:ring-1 focus:ring-cyber-cyan" 
+            placeholder="Escreva sua mensagem aqui..."
+            onkeydown="if(event.key === 'Enter') sendWhatsappDirect()"
+          />
+          <div class="flex justify-end gap-2 pt-1">
+            <button onclick="closeWhatsappModal()" class="px-4 py-2 bg-slate-200 hover:bg-slate-250 text-xs text-slate-700 rounded-lg font-bold" id="wa-btn-cancel">
+              Cancelar
+            </button>
+            <button onclick="sendWhatsappDirect()" class="px-4 py-2 bg-brand-primary text-slate-900 font-bold text-xs rounded-lg hover:bg-brand-primary-light cursor-pointer shadow-md" id="wa-btn-send">
+              Enviar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEGAL DIALOG MODALS -->
+    <div id="legal-demo-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white border border-slate-200 rounded-2xl max-w-2xl w-full flex flex-col overflow-hidden shadow-2xl">
+        <!-- Header -->
+        <div class="bg-slate-50 p-5 flex items-center justify-between border-b border-slate-200 border-t-[3px] border-t-brand-primary">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-500">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900 font-headline" id="legal-title">
+                Termos de Uso — in-ADM.com
+              </h3>
+              <span class="text-[10px] font-mono text-brand-primary font-bold block uppercase tracking-wider">CONTRATO DE CONFORMIDADE TECNOLÓGICA</span>
+            </div>
+          </div>
+          <button onclick="closeLegalModal()" class="p-1 px-2.5 hover:bg-slate-100 rounded-lg text-slate-400 hover:text-slate-800 text-sm">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6 max-h-[60vh] overflow-y-auto text-xs sm:text-sm text-slate-600 leading-relaxed font-sans" id="legal-content-body">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="p-4 bg-slate-50 border-t border-slate-200 flex justify-end">
+          <button onclick="closeLegalModal()" class="px-5 py-2.5 bg-brand-primary text-slate-900 font-bold text-xs rounded-xl shadow-lg shadow-brand-primary/10 transition-colors">
+            Compreendido e de Acordo
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cookie Consent Banner -->
+    <div id="demo-cookie-banner" class="hidden fixed bottom-6 left-6 right-6 md:left-auto md:max-w-md z-[60] p-5 bg-white border border-slate-200 rounded-2xl shadow-2xl space-y-4">
+      <div class="flex items-start gap-3 text-slate-900">
+        <div class="w-10 h-10 rounded-xl bg-brand-primary/10 flex items-center justify-center shrink-0 border border-brand-primary/20">
+          <i data-lucide="shield" class="w-5 h-5 text-brand-primary"></i>
+        </div>
+        <div class="space-y-1">
+          <h4 class="text-xs sm:text-sm font-bold text-slate-900 font-headline" id="cookie-title-text">
+            Preferências de Cookies
+          </h4>
+          <p class="text-[11px] text-slate-500 leading-relaxed" id="cookie-body-text">
+            Nós utilizamos cookies para otimizar sua experiência, analisar tráfego e garantir conformidade de segurança (LGPD Brasil, GDPR Europa e CCPA América do Norte). Você pode escolher aceitar ou rejeitar.
+          </p>
+        </div>
+      </div>
+      
+      <div class="flex items-center justify-end gap-2 text-xs pt-1">
+        <button id="btn-cookies-reject-demo" onclick="acceptOrRejectCookiesDemo('rejected')" class="px-3.5 py-2 hover:bg-slate-100 rounded-xl text-slate-500 hover:text-slate-800 font-semibold transition-colors cursor-pointer text-xs">
+          Rejeitar
+        </button>
+        <button id="btn-cookies-accept-demo" onclick="acceptOrRejectCookiesDemo('accepted')" class="px-4 py-2 bg-brand-primary text-slate-950 font-bold rounded-xl hover:bg-brand-primary-light transition-all cursor-pointer text-xs shadow-md shadow-brand-primary/10">
+          Aceitar
+        </button>
+      </div>
+    </div>
+
+    <!-- CORE DATA & INTERACTION JS ACTIONS -->
+    <script>
+      const translations = {
+        PT: {
+          navHome: 'Home',
+          navAbout: 'Quem Somos',
+          navConsulting: 'Home',
+          navHelp: 'Ajuda',
+          navContact: 'Contato',
+          getStarted: 'Começar',
+          homeHeroBadge: 'Consultoria Estratégica',
+          homeHeroTitle: 'Soluções ',
+          homeHeroTitleHighlight: 'Blockchain',
+          homeHeroSub: 'Aceleramos sua transição para a economia descentralizada com expertise técnica e visão de mercado. Segurança, inovação e eficiência em cada bloco.',
+          btnConsultation: 'Agendar Consultoria',
+          btnPortfolio: 'Ver Portfólio',
+          servicesTitle: 'Nossos Serviços Especializados',
+          servicesSub: 'Oferecemos soluções completas em blockchain com foco em inovação, segurança e eficiência para impulsionar seu negócio digital.',
+          methodologyBadge: 'Metodologia ADM',
+          methodologyTitle: 'Como Transformamos Sua Visão',
+          methodologySub: 'Nosso processo é estruturado para garantir que cada projeto blockchain seja seguro, escalável e perfeitamente alinhado aos seus objetivos de negócio.',
+          ctaTitle: 'Pronto para liderar na Web3?',
+          ctaSub: 'Nossos especialistas estão prontos para desenhar a arquitetura blockchain que sua empresa precisa. Agende uma conversa gratuita hoje mesmo.',
+          btnWhatsapp: 'Falar no WhatsApp',
+          footerTagline: 'Especialistas em desenvolvimento blockchain e soluções digitais descentralizadas.',
+          footerRights: 'in-ADM Blockchain Solutions. Todos os direitos reservados.',
+          footerSecured: 'Secured by Ledger',
+          
+          aboutBadge: 'Blockchain Expertise',
+          aboutTitle: 'Nossa ',
+          aboutTitleHighlight: 'Essência Digital.',
+          aboutSub: 'Somos arquitetos do novo amanhã, transformando a complexidade da Web3 em autoridade técnica e valor real para o seu negócio.',
+          visionTitle: 'Visão de Futuro',
+          visionSub: 'Na ADM, acreditamos que a tecnologia blockchain não é apenas uma ferramenta, mas a infraestrutura básica para uma sociedade mais transparente e eficiente. Nossa missão é desbravar as fronteiras da descentralização, entregando soluções que unem inovação tecnológica à segurança de investimentos reais.',
+          btnDifferences: 'Descubra nossos diferenciais',
+          metricsTitle: '99%',
+          metricsSub: 'Segurança de Dados',
+          valuesTitle: 'Nossos Valores',
+          
+          helpBadge: 'Suporte ADM Blockchain',
+          helpTitle: 'Central de ',
+          helpTitleHighlight: 'Ajuda',
+          helpSub: 'Encontre respostas rápidas sobre nossos serviços de blockchain, segurança de ativos e consultoria estratégica. Estamos aqui para garantir sua jornada Web3.',
+          searchPlaceholder: 'Como podemos ajudar você hoje? (Ex: Smart Contracts, RWA...)',
+          faqTitle: 'Perguntas Frequentes',
+          stillHaveQuestions: 'Ainda tem dúvidas?',
+          stillHaveQuestionsSub: 'Nossos especialistas estão prontos para oferecer suporte direto e personalizado para o seu negócio.',
+          btnEmailSupport: 'Fale por E-mail',
+          btnWhatsappDirect: 'WhatsApp Direto',
+          
+          contactBadge: 'Conexão Web3',
+          contactTitle: 'Estreite a ',
+          contactTitleHighlight: 'Sua Relação',
+          contactSub: 'Compartilhe os detalhes da sua iniciativa. Nossa equipe técnica de engenharia está pronta para desenhar soluções eficientes e seguras.',
+          btnSend: 'Enviar Proposta Técnica',
+          fieldName: 'Nome Completo',
+          fieldEmail: 'E-mail Corporativo',
+          fieldStage: 'Estágio do Projeto',
+          fieldStageOption1: 'Ideia inicial & Planejamento conceptual',
+          fieldStageOption2: 'Design de arquitetura & MVP iniciado',
+          fieldStageOption3: 'Produção / Expansão de infraestrutura existente',
+          fieldNetwork: 'Rede Blockchain Preferencial (ou Opcional)',
+          fieldNetworkPlaceholder: 'Ex: Ethereum, Polygon, Solana, Agnóstico...',
+          fieldMessage: 'Fale-nos sobre a sua visão / requisitos',
+          formMessagePlaceholder: 'Descreva as dores do seu modelo de negócios ou as metas do Smart Contract esperado...',
+          scheduleTitle: 'Horários e Resoluções',
+          scheduleSub: 'Nossos engenheiros estão de plantão de Segunda a Sexta, das 09:00 às 18:00 (UTC-3). Tempo de resposta assegurado por SLA corporativo para consultas prioritárias.',
+          formSuccessTitle: 'Proposta Enviada!',
+          formSuccessSub: 'Retornaremos nas próximas 12 horas.',
+          navLegal: 'Legal',
+          navTerms: 'Termos de Uso',
+          navHash: 'Políticas de Hash',
+          navSLA: 'SLA de Rede'
+        },
+        EN: {
+          navHome: 'Home',
+          navAbout: 'About Us',
+          navConsulting: 'Home',
+          navHelp: 'Help Center',
+          navContact: 'Contact',
+          getStarted: 'Get Started',
+          homeHeroBadge: 'Strategic Consulting',
+          homeHeroTitle: 'Blockchain ',
+          homeHeroTitleHighlight: 'Solutions',
+          homeHeroSub: 'We accelerate your transition to the decentralized economy with technical expertise and market vision. Security, innovation, and efficiency in every block.',
+          btnConsultation: 'Schedule Consulting',
+          btnPortfolio: 'View Portfolio',
+          servicesTitle: 'Our Specialized Services',
+          servicesSub: 'We offer complete blockchain solutions with a focus on innovation, security, and efficiency to drive your digital enterprise.',
+          methodologyBadge: 'ADM Methodology',
+          methodologyTitle: 'How We Transform Your Vision',
+          methodologySub: 'Our process is structured to guarantee that each blockchain project is secure, scalable, and perfectly aligned with your business goals.',
+          ctaTitle: 'Ready to lead on Web3?',
+          ctaSub: 'Our specialists are ready to design the blockchain architecture your company needs. Schedule a free deep-dive session today.',
+          btnWhatsapp: 'Talk on WhatsApp',
+          footerTagline: 'Specialists in blockchain development and decentralized digital solutions.',
+          footerRights: 'in-ADM Blockchain Solutions. All rights reserved.',
+          footerSecured: 'Secured by Ledger',
+          
+          aboutBadge: 'Blockchain Expertise',
+          aboutTitle: 'Our Digital ',
+          aboutTitleHighlight: 'Essence.',
+          aboutSub: 'We are architects of the new tomorrow, transforming Web3 complexity into technical authority and real business value.',
+          visionTitle: 'Future Vision',
+          visionSub: 'At ADM, we believe that blockchain technology is not just a tool, but the baseline infrastructure for a more transparent and efficient society. Our mission is to explore the frontiers of decentralization, delivering solutions that combine technological innovation with real investment security.',
+          btnDifferences: 'Discover our competitive edges',
+          metricsTitle: '99%',
+          metricsSub: 'Data Security',
+          valuesTitle: 'Our Values',
+          
+          helpBadge: 'ADM Blockchain Support',
+          helpTitle: 'Help ',
+          helpTitleHighlight: 'Center',
+          helpSub: 'Find quick answers about our blockchain services, asset security, and strategic consulting. We are here to secure your Web3 journey.',
+          searchPlaceholder: 'How can we help you today? (Try: Smart Contracts, RWA, Security...)',
+          faqTitle: 'Frequently Asked Questions',
+          stillHaveQuestions: 'Still have questions?',
+          stillHaveQuestionsSub: 'Our specialists are ready to offer direct and custom human support for your digital business.',
+          btnEmailSupport: 'Talk via Email',
+          btnWhatsappDirect: 'Direct WhatsApp',
+          
+          contactBadge: 'Web3 Connection',
+          contactTitle: 'Strengthen ',
+          contactTitleHighlight: 'Your Connection',
+          contactSub: 'Share your dynamic project details. Our technical engineering team is ready to design efficient and secure solutions.',
+          btnSend: 'Submit Technical Proposal',
+          fieldName: 'Full Name',
+          fieldEmail: 'Corporate Email',
+          fieldStage: 'Project Stage',
+          fieldStageOption1: 'Initial idea & Conceptual planning',
+          fieldStageOption2: 'Architecture design & Active MVP',
+          fieldStageOption3: 'Production scale & Legacy expansion',
+          fieldNetwork: 'Preferred Blockchain Network (Optional)',
+          fieldNetworkPlaceholder: 'e.g. Ethereum, Polygon, Solana, Agnostic...',
+          fieldMessage: 'Tell us about your technical vision / requirements',
+          formMessagePlaceholder: 'Describe your business model paint points or smart contract goals...',
+          scheduleTitle: 'Schedules and Resolution',
+          scheduleSub: 'Our engineers are on duty Monday to Friday, from 09:00 to 18:00 (UTC-3). Response time guaranteed by corporate SLA for priority consultations.',
+          formSuccessTitle: 'Proposal Sent!',
+          formSuccessSub: 'We will get back to you within 12 hours.',
+          navLegal: 'Legal',
+          navTerms: 'Terms of Use',
+          navHash: 'Hash Policies',
+          navSLA: 'SLA of Network'
+        }
+      };
+
+      let currentLanguage = 'PT';
+      let currentTab = 'consulting';
+      let portfolioShown = false;
+      let activeStepIndex = 0;
+      let selectedHelpCategory = 'all';
+
+      const servicesData = [
+        {
+          id: 's1',
+          iconName: 'file-check',
+          colorTheme: 'primary',
+          tagLine: 'Blockchain Core Engineering',
+          title: { PT: 'Smart Contracts', EN: 'Smart Contracts' },
+          description: { 
+            PT: 'Desenvolvimento de contratos inteligentes robustos e auditáveis para garantir a automação segura de seus processos de negócio.',
+            EN: 'Development of robust and auditable smart contracts ensuring secure automation of your corporate business operations.'
+          },
+          richContent: {
+            PT: 'Desenvolvemos contratos inteligentes de nível empresarial usando Rust, Solidity e Vyper. Nossa metodologia inclui modelagem matemática rigorosa de fluxos de caixa, otimização extrema de consumo de gas e simulação exaustiva contra vetores de ataque conhecidos (reentrância, front-running, overflow). Fornecemos integração total com oráculos confiáveis (Chainlink) e frameworks de automação multi-assinatura.',
+            EN: 'We build enterprise-grade smart contracts using Rust, Solidity, and Vyper. Our pipeline embeds mathematical cash flow modeling, gas-saving optimizations, and robust simulation of potential security attack factors (reentrancy, front-running, overflows). Fully integrated with Chainlink and multi-signature frameworks.'
+          }
+        },
+        {
+          id: 's2',
+          iconName: 'coins',
+          colorTheme: 'cyan',
+          tagLine: 'Corporate Token Dynamics',
+          title: { PT: 'Tokens', EN: 'Tokens' },
+          description: {
+            PT: 'Criação de tokens personalizados ERC20, BEP20, Solana e Polygon para projetos inovadores e personalizados para sua empresa.',
+            EN: 'Custom dynamic token minting for ERC20, BEP20, Solana and Polygon adapted specifically for your enterprise model.'
+          },
+          richContent: {
+            PT: 'Oferecemos arquitetura completa de tokenomics, integrando mecanismos deflacionários, governança de DAO, vested schedules com liberação automática em smart contracts e estruturas de taxação flexível. Suporte nativo para os padrões mais relevantes do mercado (ERC-20, ERC-721, ERC-1155, SPL) com testes de aceitação em múltiplas testnets públicas.',
+            EN: 'Full tokenomics architecture design integrating deflationary tokens, DAO governance rules, smart vestings, and taxation formats. Native compliance with major standards like ERC-20, ERC-721, ERC-1155, SPL across testnets.'
+          }
+        },
+        {
+          id: 's3',
+          iconName: 'network',
+          colorTheme: 'primary',
+          tagLine: 'Corporate Asset Solutions',
+          title: { PT: 'Plataformas', EN: 'Platforms' },
+          description: {
+            PT: 'Desenvolvimento de dApps para finanças, NFTs e ecossistemas Web3 com foco em experiência do usuário e escalabilidade.',
+            EN: 'Implementation of high scalability dApps, liquidity vaults, NFTs, and custom Web3 platforms with seamless usability.'
+          },
+          richContent: {
+            PT: 'Arquitetamos e implementamos Aplicações Descentralizadas (dApps) completas. Nossas interfaces em React integram de forma transparente carteiras populares de custódia e não-custódia (MetaMask, Phantom, Ledger, Coinbase Wallet). Nossa camada de backend utiliza indexadores avançados (The Graph) e RPCs de alta performance com failover dinâmico para garantir SLA de 99.9%.',
+            EN: 'Architect and deploy complete decentralized web solutions. Clean React frontends connect directly to active wallets like MetaMask, Phantom, Ledger, and Coinbase. Highly reliable index systems with Graph indexing nodes guarantee 99.9% uptime.'
+          }
+        },
+        {
+          id: 's4',
+          iconName: 'landmark',
+          colorTheme: 'cyan',
+          tagLine: 'RWA Infrastructure Scaling',
+          title: { PT: 'Lastreados', EN: 'Secured RWA' },
+          description: {
+            PT: 'Tokenização de ativos físicos reais (RWA), unindo a segurança de investimentos tangíveis à liquidez e transparência digital.',
+            EN: 'Capitalizing real physical assets under robust secure ledgers, merging traditional reliability with global digital liquidity.'
+          },
+          richContent: {
+            PT: 'Estruturação jurídica e tecnológica para a digitalização de ativos físicos reais (Real World Assets - RWA) como imóveis, recebíveis de crédito, commodities agrícolas e fundos de investimentos. Implementação de padrões de conformidade regulatória (ERC-3643/T-Rex) com verificação de KYC/AML diretamente na camada do blockchain, unindo conformidade legal à eficiência do ledger distribuído.',
+            EN: 'Full legal and technical structure matching real-world asset security (RWA) such as tokenized agricultural land holdings, invoices, commodities, or commercial real estate. Fully integrated compliant standards like ERC-3643 (T-Rex) KYC verification directly on chain.'
+          }
+        }
+      ];
+
+      const stepsData = [
+        {
+          number: '01',
+          colorTheme: 'primary',
+          title: { PT: 'Descoberta & Estratégia', EN: 'Discovery & Strategy' },
+          description: {
+            PT: 'Análise profunda do seu modelo de negócio para identificar as melhores oportunidades de implementação blockchain.',
+            EN: 'In-depth assessment of your legal and financial workflows to target ideal high-performance blockchain segments.'
+          }
+        },
+        {
+          number: '02',
+          colorTheme: 'cyan',
+          title: { PT: 'Arquitetura Técnica', EN: 'Technical Architecture' },
+          description: {
+            PT: 'Definição da stack tecnológica ideal, protocolos de segurança e design de tokens ou contratos.',
+            EN: 'Identifying key secure framework clusters, optimizing gas design paths, and defining solid legal smart structures.'
+          }
+        },
+        {
+          number: '03',
+          colorTheme: 'primary',
+          title: { PT: 'Desenvolvimento Ágil', EN: 'Agile Implementation' },
+          description: {
+            PT: 'Execução técnica com sprints regulares, garantindo transparência e ajustes contínuos durante a construção.',
+            EN: 'Active technical sprint progression with fully compiled codes and detailed weekly feedback loop transparency.'
+          }
+        },
+        {
+          number: '04',
+          colorTheme: 'cyan',
+          title: { PT: 'Auditoria & Launch', EN: 'Auditing & Genesis Launch' },
+          description: {
+            PT: 'Testes rigorosos de estresse e segurança antes do deploy oficial na mainnet escolhida.',
+            EN: 'Exhaustive verification algorithms under locked sandboxes before genesis commit on mainnet nodes.'
+          }
+        }
+      ];
+
+      const valuesData = [
+        { title: { PT: 'Transparência', EN: 'Transparency' }, desc: { PT: 'Clareza em cada linha de código e transparência total com nossos clientes.', EN: 'Absolute transparency with fully open auditable commit histories.' }, icon: 'eye' },
+        { title: { PT: 'Agilidade', EN: 'Adaptability' }, desc: { PT: 'Execução rápida e eficácia, adaptando-se às mudanças velozes do ecossistema cripto.', EN: 'Rapid secure adaptation matching the fast scaling vectors of digital assets.' }, icon: 'zap' },
+        { title: { PT: 'Segurança', EN: 'Vaulted Security' }, desc: { PT: 'Protocolos rigorosos para garantir a integridade de cada ativo digital.', EN: 'Rigid security templates securing multi-sig smart contracts and deployments.' }, icon: 'shield-check' }
+      ];
+
+      const faqsData = [
+        {
+          id: 'faq1',
+          category: 'security',
+          q: { PT: 'Como funcionam as soluções de Smart Contracts da ADM?', EN: 'How do ADM smart contract implementations operate?' },
+          a: {
+            PT: 'Nossos Smart Contracts são desenvolvidos com foco em segurança máxima e eficiência de gas. Atuamos desde o desenho da lógica de negócio até a implementação e auditoria técnica em redes como Ethereum, Polygon e Solana. Garantimos que sua aplicação decentralizada opere de forma autônoma e imutável.',
+            EN: 'Our smart contracts prioritize maximum safety thresholds and extreme gas efficiency. We deliver complete solutions from schematic business logic to final deployment across Ethereum, Solana, and Polygon networks, ensuring immutable audit histories.'
+          }
+        },
+        {
+          id: 'faq2',
+          category: 'tokenization',
+          q: { PT: 'Qual a vantagem de tokenizar ativos reais (RWA)?', EN: 'What are the main advantages of tokenizing Real World Assets (RWA)?' },
+          a: {
+            PT: 'A tokenização de ativos reais (Real World Assets) permite maior liquidez, fracionamento de propriedade e redução de custos operacionais através da eliminação de intermediários desnecessários. Isso abre portas para novos investidores e democratiza o acesso a ativos tradicionalmente ilíquidos do mercado real.',
+            EN: 'Digitalizing real assets unlocks high liquidity indexes, allows fractions under transparent secure formats, and reduces baseline operational spending by cutting out bureaucratic layers.'
+          }
+        },
+        {
+          id: 'faq3',
+          category: 'consulting',
+          q: { PT: 'Como iniciar um projeto de consultoria com a ADM?', EN: 'How do we schedule a technical assessment with ADM?' },
+          a: {
+            PT: 'O primeiro passo é uma reunião de diagnóstico técnico gratuito de 30 minutos. Nossa equipe de especialistas analisa suas necessidades de tecnologia, governança e economia para desenhar um roadmap customizado para o seu negócio. Acesse nossa aba de contato ou utilize o botão Get Started.',
+            EN: 'Simply start by requesting a free, thorough 30-minute analysis. Our consultants evaluate your current model layout, recommend optimal chains, and outline custom roadmaps. Switch to our Contact tab to start.'
+          }
+        }
+      ];
+
+      const projectsData = [
+        {
+          id: 'p1',
+          chain: 'Polygon L2',
+          status: { PT: 'Rastreabilidade Validada', EN: 'Traceability Verified' },
+          title: 'IRONIUM',
+          type: { PT: 'Projeto Empresarial (Espanha / Peru)', EN: 'Enterprise Project (Spain / Peru)' },
+          description: {
+            PT: 'Implementação de rastreabilidade de cadeia de suprimento mineral e tokenização de ativos corporativos entre a Espanha e o Peru.',
+            EN: 'Traceability supply chain implementation for premium minerals and corporate asset tokenization between Spain and Peru.'
+          },
+          hoverStyle: 'hover:border-cyber-cyan/30'
+        },
+        {
+          id: 'p2',
+          chain: 'Stellar / Celo',
+          status: { PT: 'Taxa Zero / Auditado', EN: 'Zero-Fee / Audited' },
+          title: 'ADMIR',
+          type: { PT: 'Projeto Humanitário (Brasil / EUA)', EN: 'Humanitarian Project (Brazil / USA)' },
+          description: {
+            PT: 'Plataforma de doações imutáveis e microcrédito descentralizado conectando investidores norte-americanos a ações sustentáveis no Brasil.',
+            EN: 'Immutable donation platform and decentralized microfinance connecting North American sponsors to sustainable actions in Brazil.'
+          },
+          hoverStyle: 'hover:border-brand-primary/30'
+        },
+        {
+          id: 'p3',
+          chain: 'Solana Web3',
+          status: { PT: 'Alta Velocidade 65k TPS', EN: 'High-Speed 65k TPS' },
+          title: 'LATAM',
+          type: { PT: 'Projeto Tecnológico (Panamá)', EN: 'Technology Project (Panama)' },
+          description: {
+            PT: 'Hub transacional multi-cadeia para pagamentos eletrônicos rápidos e liquidação de tokens de custódia com licença no Panamá.',
+            EN: 'Multi-chain transactional hub for fast digital payments and custody-backed settlement operations licensed in Panama.'
+          },
+          hoverStyle: 'hover:border-cyber-cyan/30'
+        },
+        {
+          id: 'p4',
+          chain: 'Hyperledger',
+          status: { PT: 'SLA Empresarial 99.9%', EN: 'Enterprise SLA 99.9%' },
+          title: 'PRADO',
+          type: { PT: 'Mineração Extrativista e Construtora (Brasil)', EN: 'Extractive Mining & Construction (Brazil)' },
+          description: {
+            PT: 'Automação descentralizada de faturamento e smart contracts de conformidade logística para grandes corporações no Brasil.',
+            EN: 'Decentralized billing automation and logistical compliance smart contracts designed for enterprise-scale entities in Brazil.'
+          },
+          hoverStyle: 'hover:border-brand-primary/30'
+        },
+        {
+          id: 'p5',
+          chain: 'BNB Chain / ERC-20',
+          status: { PT: 'Engajamento Comprovado', EN: 'Proven Engagement' },
+          title: 'PFC Coin',
+          type: { PT: 'Projeto Social (Portugal / Inglaterra)', EN: 'Social Project (Portugal / UK)' },
+          description: {
+            PT: 'Ecossistema de criptoativo utilitário gamificado projetado para incentivo de economia circular e parcerias luso-britânicas.',
+            EN: 'Utility social token ecosystem built to promote waste circularity incentives and Luso-British community integration.'
+          },
+          hoverStyle: 'hover:border-cyber-cyan/30'
+        },
+        {
+          id: 'p6',
+          chain: 'Arbitrum L2',
+          status: { PT: 'Distribuição Segura', EN: 'Secure Distribution' },
+          title: 'IFB Coin',
+          type: { PT: 'Projeto Humanitário (Brasil)', EN: 'Humanitarian Project (Brazil)' },
+          description: {
+            PT: 'Token de incentivo social voltado para distribuição de auxílio-alimentação seguro e recompensas por ações ecológicas no Brasil.',
+            EN: 'Clean-energy or direct social-impact token aiding food distribution tracking and eco-rewards validation across Brazilian territories.'
+          },
+          hoverStyle: 'hover:border-brand-primary/30'
+        }
+      ];
+
+      function switchTab(tabId) {
+        currentTab = tabId;
+        document.querySelectorAll('.tab-content').forEach(element => {
+          element.classList.add('hidden');
+        });
+
+        const targetView = document.getElementById(`view-${tabId}`);
+        if(targetView) {
+          targetView.classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.querySelectorAll('#desktop-nav button').forEach(button => {
+          button.classList.remove('active-nav', 'text-brand-primary');
+          button.classList.add('text-text-variant');
+        });
+
+        const activeBtn = document.getElementById(`nav-${tabId}`);
+        if(activeBtn) {
+          activeBtn.classList.add('active-nav', 'text-brand-primary');
+          activeBtn.classList.remove('text-text-variant');
+        }
+
+        renderDynamicLists();
+      }
+
+      function toggleMobileMenu() {
+        const menuPanel = document.getElementById('mobile-nav-panel');
+        const icon = document.getElementById('mobile-menu-icon');
+        if(menuPanel.classList.contains('hidden')) {
+          menuPanel.classList.remove('hidden');
+          icon.setAttribute('data-lucide', 'x');
+        } else {
+          menuPanel.classList.add('hidden');
+          icon.setAttribute('data-lucide', 'menu');
+        }
+        lucide.createIcons();
+      }
+
+      function toggleLanguage() {
+        currentLanguage = currentLanguage === 'PT' ? 'EN' : 'PT';
+        
+        document.getElementById('lang-indicator').textContent = currentLanguage === 'PT' ? 'EN' : 'PT';
+        document.getElementById('lang-tag').textContent = currentLanguage;
+        document.getElementById('mobile-lang-tag').textContent = currentLanguage;
+
+        document.querySelectorAll('[data-t]').forEach(elem => {
+          const key = elem.getAttribute('data-t');
+          if(translations[currentLanguage][key]) {
+            elem.textContent = translations[currentLanguage][key];
+          }
+        });
+
+        renderDynamicLists();
+
+        const searchInput = document.getElementById('faq-search-input');
+        if(searchInput) {
+          searchInput.placeholder = translations[currentLanguage].searchPlaceholder;
+        }
+
+        // Translate stage select options
+        const stageSelect = document.getElementById('form-stage');
+        if(stageSelect) {
+          stageSelect.options[0].text = currentLanguage === 'PT' ? 'Selecione o estágio atual...' : 'Select project stage...';
+          stageSelect.options[1].text = translations[currentLanguage].fieldStageOption1;
+          stageSelect.options[2].text = translations[currentLanguage].fieldStageOption2;
+          stageSelect.options[3].text = translations[currentLanguage].fieldStageOption3;
+        }
+
+        // Translate input placeholders
+        const formNameInput = document.getElementById('form-name');
+        if(formNameInput) formNameInput.placeholder = currentLanguage === 'PT' ? 'Carlos Eduardo de Oliveira' : 'John Doe';
+        
+        const formEmailInput = document.getElementById('form-email');
+        if(formEmailInput) formEmailInput.placeholder = currentLanguage === 'PT' ? 'carlos@empresa.com.br' : 'john@corporate.com';
+
+        const formBlockchainInput = document.getElementById('form-blockchain');
+        if(formBlockchainInput) formBlockchainInput.placeholder = translations[currentLanguage].fieldNetworkPlaceholder;
+
+        const formMessageInput = document.getElementById('form-message');
+        if(formMessageInput) formMessageInput.placeholder = translations[currentLanguage].formMessagePlaceholder;
+
+        // Success block translation
+        const successBlock = document.getElementById('form-success-block');
+        if(successBlock) {
+          const title = successBlock.querySelector('h3');
+          if(title) title.textContent = translations[currentLanguage].formSuccessTitle;
+          const text = successBlock.querySelector('p');
+          if(text) text.textContent = translations[currentLanguage].formSuccessSub;
+        }
+
+        const bubble = document.getElementById('bubble-support-text');
+        if(bubble) {
+          bubble.textContent = currentLanguage === 'PT' ? 'Agende sua mentoria de 30 minutos em blockchain!' : 'Schedule your free 30-min blockchain session!';
+        }
+
+        updateCookieLanguage();
+      }
+
+      function togglePortfolio() {
+        const pbox = document.getElementById('portfolio-showcase');
+        portfolioShown = !portfolioShown;
+        if(portfolioShown) {
+          pbox.classList.remove('hidden');
+        } else {
+          pbox.classList.add('hidden');
+        }
+      }
+
+      function renderDynamicLists() {
+        // Services cards
+        const serviceGrid = document.getElementById('srv-cards-list');
+        if(serviceGrid) {
+          serviceGrid.innerHTML = '';
+          servicesData.forEach((srv) => {
+            const glowStyle = srv.colorTheme === 'primary' ? 'glow-primary-hover' : 'glow-cyan-hover';
+            const accentStyle = srv.colorTheme === 'primary' ? 'bg-brand-primary' : 'bg-cyber-cyan';
+            const cardHtml = `
+              <div onclick="triggerServiceModal('${srv.id}')" class="glass-card p-6 rounded-xl flex flex-col justify-between cursor-pointer group ${glowStyle}">
+                <div class="space-y-4">
+                  <div class="w-12 h-12 bg-slate-100 rounded-lg flex items-center justify-center transition-transform group-hover:scale-110 duration-300">
+                    <i data-lucide="${srv.iconName}" class="w-6 h-6 text-brand-primary"></i>
+                  </div>
+                  <h3 class="font-headline text-lg font-bold text-slate-900 group-hover:text-cyber-cyan transition-colors">
+                    ${srv.title[currentLanguage]}
+                  </h3>
+                  <div class="h-[2px] w-8 ${accentStyle} transition-all duration-300 group-hover:w-16"></div>
+                  <p class="text-xs sm:text-sm text-text-variant leading-relaxed">
+                    ${srv.description[currentLanguage]}
+                  </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-800 group-hover:text-brand-primary transition-all">
+                  <span>${currentLanguage === 'PT' ? 'Saber mais' : 'Learn more'}</span>
+                  <i data-lucide="chevron-right" class="w-4 h-4 transition-transform group-hover:translate-x-1.5"></i>
+                </div>
+              </div>
+            `;
+            serviceGrid.insertAdjacentHTML('beforeend', cardHtml);
+          });
+        }
+
+        // Steps cards
+        const stepsGrid = document.getElementById('steps-container-grid');
+        if(stepsGrid) {
+          stepsGrid.innerHTML = '';
+          stepsData.forEach((step, idx) => {
+            const isActive = activeStepIndex === idx;
+            const borderTheme = step.colorTheme === 'primary' ? 'border-brand-primary' : 'border-cyber-cyan';
+            const textTheme = step.colorTheme === 'primary' ? 'text-brand-primary' : 'text-cyber-cyan';
+            const stepHtml = `
+              <div onclick="selectWalkthroughStep(${idx})" class="p-6 rounded-xl border transition-all duration-300 relative group cursor-pointer ${
+                isActive 
+                  ? `${borderTheme} bg-slate-100/80 shadow-md methodology-active-step` 
+                  : 'border-slate-200 bg-white hover:border-slate-350'
+              }">
+                <div class="absolute -top-3 -left-3 w-8 h-8 rounded-md bg-white border flex items-center justify-center font-headline text-xs font-bold ${
+                  isActive ? `${borderTheme} ${textTheme}` : 'border-slate-200 text-slate-500'
+                }">
+                  ${step.number}
+                </div>
+                <h4 class="font-headline text-base sm:text-lg font-bold text-slate-900 mb-2 pl-2 group-hover:text-cyber-cyan transition-colors">
+                  ${step.title[currentLanguage]}
+                </h4>
+                <p class="text-xs sm:text-sm text-text-variant leading-relaxed pl-2">
+                  ${step.description[currentLanguage]}
+                </p>
+              </div>
+            `;
+            stepsGrid.insertAdjacentHTML('beforeend', stepHtml);
+          });
+        }
+
+        // Values cards
+        const valuesGrid = document.getElementById('values-grid-box');
+        if(valuesGrid) {
+          valuesGrid.innerHTML = '';
+          valuesData.forEach((val) => {
+            const valHtml = `
+              <div class="text-center p-6 bg-white border border-slate-200 hover:border-brand-primary/25 rounded-xl transition-all duration-300 group hover:bg-slate-50">
+                <div class="mx-auto w-12 h-12 rounded-full border border-slate-200 flex items-center justify-center bg-slate-50 mb-4 group-hover:border-brand-primary duration-300">
+                  <i data-lucide="${val.icon}" class="w-5 h-5 text-brand-primary"></i>
+                </div>
+                <h4 class="font-headline text-base sm:text-lg font-bold text-slate-900 mb-2">
+                  ${val.title[currentLanguage]}
+                </h4>
+                <p class="text-xs sm:text-sm text-text-variant leading-relaxed">
+                  ${val.desc[currentLanguage]}
+                </p>
+              </div>
+            `;
+            valuesGrid.insertAdjacentHTML('beforeend', valHtml);
+          });
+        }
+
+        // Accordion FAQs
+        const faqFrame = document.getElementById('faq-accordions-frame');
+        if(faqFrame) {
+          faqFrame.innerHTML = '';
+          const searchQuery = document.getElementById('faq-search-input') ? document.getElementById('faq-search-input').value.toLowerCase().trim() : '';
+          
+          let filteredFaqs = faqsData;
+          if(selectedHelpCategory !== 'all') {
+            filteredFaqs = filteredFaqs.filter(faq => faq.category === selectedHelpCategory);
+          }
+          if(searchQuery !== '') {
+            filteredFaqs = filteredFaqs.filter(faq => {
+              return faq.q[currentLanguage].toLowerCase().includes(searchQuery) || 
+                     faq.a[currentLanguage].toLowerCase().includes(searchQuery);
+            });
+          }
+
+          if(filteredFaqs.length > 0) {
+            document.getElementById('faq-empty-state').classList.add('hidden');
+            filteredFaqs.forEach((faq) => {
+              const faqHtml = `
+                <div id="faq-card-${faq.id}" class="bg-white border border-slate-200 rounded-xl overflow-hidden transition-all duration-300">
+                  <button onclick="toggleFAQCollapse('${faq.id}')" class="w-full text-left flex justify-between items-center p-6 cursor-pointer hover:bg-slate-50 transition-colors focus:outline-none">
+                    <span class="font-headline text-sm sm:text-base font-semibold text-slate-900 pr-6">
+                      ${faq.q[currentLanguage]}
+                    </span>
+                    <i data-lucide="chevron-down" id="faq-chevron-${faq.id}" class="w-5 h-5 text-text-variant transition-transform duration-300"></i>
+                  </button>
+                  <div id="faq-drawer-${faq.id}" class="hidden px-6 pb-6 pt-2 border-t border-slate-100 bg-slate-50/50 faq-answer-box">
+                    <p class="text-xs sm:text-sm text-text-variant leading-relaxed">
+                      ${faq.a[currentLanguage]}
+                    </p>
+                  </div>
+                </div>
+              `;
+              faqFrame.insertAdjacentHTML('beforeend', faqHtml);
+            });
+          } else {
+            document.getElementById('faq-empty-state').classList.remove('hidden');
+          }
+        }
+
+        // Portfolio Projects Grid
+        const projectsGrid = document.getElementById('projects-container-grid');
+        if(projectsGrid) {
+          projectsGrid.innerHTML = '';
+          projectsData.forEach((project) => {
+            const projectHtml = `
+              <div class="bg-white border border-slate-200 p-5 rounded-xl ${project.hoverStyle} transition-all duration-300">
+                <div class="flex justify-between items-start mb-3">
+                  <span class="px-2.5 py-0.5 rounded bg-brand-primary/10 text-[10px] font-mono text-brand-primary font-bold">${project.chain}</span>
+                  <span class="text-[11px] font-mono text-cyber-cyan font-bold flex items-center gap-1">
+                    <i data-lucide="activity" class="w-3 h-3 animate-pulse"></i> <span>${project.status[currentLanguage]}</span>
+                  </span>
+                </div>
+                <h4 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-1">
+                  ${project.title} <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-400"></i>
+                </h4>
+                <span class="text-xs text-cyber-cyan block mb-3 font-semibold">${project.type[currentLanguage]}</span>
+                <p class="text-xs text-text-variant leading-relaxed">${project.description[currentLanguage]}</p>
+              </div>
+            `;
+            projectsGrid.insertAdjacentHTML('beforeend', projectHtml);
+          });
+        }
+
+        lucide.createIcons();
+      }
+
+      function selectWalkthroughStep(index) {
+        activeStepIndex = index;
+        renderDynamicLists();
+      }
+
+      function toggleAboutStats() {
+        const drawer = document.getElementById('about-stats-drawer');
+        if(drawer.classList.contains('hidden')) {
+          drawer.classList.remove('hidden');
+        } else {
+          drawer.classList.add('hidden');
+        }
+      }
+
+      function selectHelpCategory(categorySlug) {
+        const elementMap = {
+          'security': 'cat-security-card',
+          'tokenization': 'cat-tokenization-card',
+          'consulting': 'cat-consulting-card'
+        };
+
+        if(selectedHelpCategory === categorySlug) {
+          selectedHelpCategory = 'all';
+          document.getElementById('reset-faq-filters-btn').classList.add('hidden');
+        } else {
+          selectedHelpCategory = categorySlug;
+          document.getElementById('reset-faq-filters-btn').classList.remove('hidden');
+        }
+
+        document.querySelectorAll('#view-help .glass-card').forEach(card => {
+          card.classList.remove('border-brand-primary', 'bg-brand-primary/5', 'border-cyber-cyan', 'bg-cyber-cyan/5');
+          card.classList.add('border-slate-200');
+        });
+
+        if(selectedHelpCategory !== 'all') {
+          const targetCard = document.getElementById(elementMap[selectedHelpCategory]);
+          if(targetCard) {
+            targetCard.classList.remove('border-slate-200');
+            const styleColor = selectedHelpCategory === 'tokenization' ? 'cyber-cyan' : 'brand-primary';
+            targetCard.classList.add(`border-${styleColor}`, `bg-${styleColor}/5`);
+          }
+        }
+
+        renderDynamicLists();
+      }
+
+      function resetFAQFilters() {
+        selectedHelpCategory = 'all';
+        document.getElementById('reset-faq-filters-btn').classList.add('hidden');
+        document.querySelectorAll('#view-help .glass-card').forEach(card => {
+          card.classList.remove('border-brand-primary', 'bg-brand-primary/5', 'border-cyber-cyan', 'bg-cyber-cyan/5');
+          card.classList.add('border-slate-200');
+        });
+        renderDynamicLists();
+      }
+
+      function filterHelpList() {
+        renderDynamicLists();
+      }
+
+      function toggleFAQCollapse(faqId) {
+        const drawer = document.getElementById(`faq-drawer-${faqId}`);
+        const chevron = document.getElementById(`faq-chevron-${faqId}`);
+        const card = document.getElementById(`faq-card-${faqId}`);
+
+        if(drawer.classList.contains('hidden')) {
+          drawer.classList.remove('hidden');
+          chevron.classList.add('rotate-180', 'text-cyber-cyan');
+          card.classList.add('border-brand-primary/30');
+        } else {
+          drawer.classList.add('hidden');
+          chevron.classList.remove('rotate-180', 'text-cyber-cyan');
+          card.classList.remove('border-brand-primary/30');
+        }
+      }
+
+      function triggerServiceModal(serviceId) {
+        const srv = servicesData.find(item => item.id === serviceId);
+        if(!srv) return;
+
+        document.getElementById('modal-service-title').textContent = srv.title[currentLanguage];
+        document.getElementById('modal-service-tagline').textContent = srv.tagLine;
+        document.getElementById('modal-service-desc').textContent = srv.description[currentLanguage];
+        document.getElementById('modal-service-rich').textContent = srv.richContent[currentLanguage];
+        
+        const iconContainer = document.getElementById('modal-service-icon-box');
+        iconContainer.innerHTML = `<i data-lucide="${srv.iconName}" class="w-8 h-8"></i>`;
+
+        document.getElementById('modal-service-spec-title').textContent = currentLanguage === 'PT' ? 'Especificação Técnica & Arquitetura ADM' : 'Technical Specifications & Design Architecture';
+
+        document.getElementById('modal-btn-cancel').textContent = currentLanguage === 'PT' ? 'Voltar' : 'Return';
+        document.getElementById('modal-btn-action').textContent = currentLanguage === 'PT' ? 'Iniciar Projeto' : 'Initiate Project';
+
+        document.getElementById('service-details-modal').classList.remove('hidden');
+        lucide.createIcons();
+      }
+
+      function closeServiceModal() {
+        document.getElementById('service-details-modal').classList.add('hidden');
+      }
+
+      function triggerModalCTA() {
+        closeServiceModal();
+        switchTab('contact');
+      }
+
+      async function handleContactSubmit(event) {
+        event.preventDefault();
+        
+        const nameVal = document.getElementById('form-name').value;
+        const emailVal = document.getElementById('form-email').value;
+        const stageVal = document.getElementById('form-stage').value;
+        const blockchainVal = document.getElementById('form-blockchain').value || (currentLanguage === 'PT' ? 'Agnóstico' : 'Agnostic');
+        const msgVal = document.getElementById('form-message').value;
+
+        if(!nameVal.trim() || !emailVal.trim() || !stageVal || !msgVal.trim()) {
+          alert(currentLanguage === 'PT' ? 'Por favor, preencha todos os campos obrigatórios.' : 'Please fill in all mandatory fields.');
+          return;
+        }
+
+        const submitBtn = document.getElementById('btn-submit-proposal');
+        const originalBtnContent = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `
+          <div class="w-4 h-4 border-2 border-slate-900 border-t-transparent rounded-full animate-spin"></div>
+          <span>${currentLanguage === 'PT' ? 'Criptografando...' : 'Encrypting...'}</span>
+        `;
+
+        const secureRandomHash = Array.from({length: 64}, () => 
+          Math.floor(Math.random() * 16).toString(16)
+        ).join('');
+
+        try {
+          const response = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify({
+              access_key: "4a4ab482-1ddc-4c40-9bfa-b9a31a9fd270",
+              subject: `Novo Contato via in-ADM Blockchain Solutions (${currentLanguage})`,
+              from_name: "in-ADM Contact Form",
+              name: nameVal,
+              email: emailVal,
+              project_stage: stageVal,
+              preferred_network: blockchainVal,
+              message: msgVal
+            })
+          });
+
+          if (response.ok) {
+            document.getElementById('proposal-form').classList.add('hidden');
+            document.getElementById('form-success-block').classList.remove('hidden');
+            document.getElementById('receipt-hash').textContent = secureRandomHash;
+            document.getElementById('contact-form-card').scrollIntoView({ behavior: 'smooth' });
+          } else {
+            throw new Error('Web3Forms returned non-200 state');
+          }
+        } catch (error) {
+          console.error("Submission Error:", error);
+          alert(currentLanguage === 'PT' 
+            ? 'Erro no envio da proposta. Por favor, envie diretamente para contato@in-adm.com' 
+            : 'Error submitting proposal. Please email contact@in-adm.com directly.'
+          );
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnContent;
+        }
+      }
+
+      function openWhatsappModal() {
+        document.getElementById('whatsapp-flow-modal').classList.remove('hidden');
+        dismissNotification();
+      }
+
+      function closeWhatsappModal() {
+        document.getElementById('whatsapp-flow-modal').classList.add('hidden');
+      }
+
+      function sendWhatsappDirect() {
+        const promptInput = document.getElementById('wa-user-msg-input');
+        const userText = promptInput.value;
+        if(!userText.trim()) return;
+
+        const waEndpoint = `https://wa.me/5543999765981?text=${encodeURIComponent(userText)}`;
+        window.open(waEndpoint, '_blank', 'noopener,noreferrer');
+
+        promptInput.value = '';
+        closeWhatsappModal();
+      }
+
+      function dismissNotification() {
+        const bubble = document.getElementById('live-notification-bubble');
+        if(bubble) {
+          bubble.classList.add('opacity-0', 'pointer-events-none', 'scale-95');
+          setTimeout(() => {
+            bubble.classList.add('hidden');
+          }, 300);
+        }
+      }
+
+      function openLegalModal(type) {
+        const modal = document.getElementById('legal-demo-modal');
+        const title = document.getElementById('legal-title');
+        const body = document.getElementById('legal-content-body');
+        if(!modal || !title || !body) return;
+
+        const contents = {
+          terms: {
+            title: {
+              PT: 'Termos de Uso — in-ADM.com',
+              EN: 'Terms of Use — in-ADM.com'
+            },
+            html: {
+              PT: `
+                <div class="space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  <p class="font-semibold text-slate-900">1. Governança Operacional</p>
+                  <p>O presente documento estabelece as diretrizes de governança e operação técnica da plataforma in-adm.com sob preceitos descentralizados.</p>
+                  <p class="font-semibold text-slate-900">2. Isenção de Custódia</p>
+                  <p>As ferramentas de programação representam software automatizado e soberano. O deploy final e a guarda de chaves privadas associadas a dezenas de transações são de responsabilidade exclusiva e irrevogável do contratante.</p>
+                </div>
+              `,
+              EN: `
+                <div class="space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  <p class="font-semibold text-slate-900">1. Operational Governance</p>
+                  <p>This document establishes the official technical governance and operational guidelines of the decentralized in-adm.com platform.</p>
+                  <p class="font-semibold text-slate-900">2. Non-Custodial Disclaimer</p>
+                  <p>Our programming tools represent sovereign and automated software. The final deployment, execution, and conservation of private seed keys remain under the exclusive and irrevocable responsibility of the operator.</p>
+                </div>
+              `
+            }
+          },
+          hash: {
+            title: {
+              PT: 'Políticas de Hash — in-ADM.com',
+              EN: 'Hash Policies — in-ADM.com'
+            },
+            html: {
+              PT: `
+                <div class="space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  <p class="font-semibold text-slate-900">1. Privacidade Criptográfica</p>
+                  <p>Asseguramos total privacidade "Zero-Knowledge" de propostas técnicas e orçamentárias.</p>
+                  <p class="font-semibold text-slate-900">2. Carimbo de Tempo e Verificabilidade</p>
+                  <p>Os formulários técnicos gerados contam com proteção criptográfica de integridade de autoria de escopo temporal para evitar plágio ou espionagem corporativa.</p>
+                </div>
+              `,
+              EN: `
+                <div class="space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  <p class="font-semibold text-slate-900">1. Cryptographic Privacy</p>
+                  <p>We ensure complete "Zero-Knowledge" privacy protocols regarding technical and budget proposals received through our platform.</p>
+                  <p class="font-semibold text-slate-900">2. Time-Stamping & Verifiability</p>
+                  <p>All generated technical forms integrate structural cryptographic proof of authorship under temporal scope validation, preventing corporate espionage.</p>
+                </div>
+              `
+            }
+          },
+          sla: {
+            title: {
+              PT: 'SLA de Garantia de Rede — in-ADM.com',
+              EN: 'Network SLA Agreement — in-ADM.com'
+            },
+            html: {
+              PT: `
+                <div class="space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  <p class="font-semibold text-slate-900">1. Disponibilidade de Rede</p>
+                  <p>A in-ADM garante uma taxa de resposta de canais RPC e conexões Web3 hospedadas equivalente a 99.9% de tempo operacional.</p>
+                  <p class="font-semibold text-slate-900">2. Resolução de Crises</p>
+                  <p>Em caso de instabilidade nas redes parceiras (Ethereum, Polygon, Solana, Stellar, BNB), nossa equipe ativa o plano de redundância multi-chain automatizado.</p>
+                </div>
+              `,
+              EN: `
+                <div class="space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  <p class="font-semibold text-slate-900">1. Network Availability</p>
+                  <p>in-ADM guarantees a stable response rate across designated RPC endpoints and hosted Web3 connections equivalent to 99.9% uptime.</p>
+                  <p class="font-semibold text-slate-900">2. Mitigation and Failovers</p>
+                  <p>If companion networks (such as Ethereum, Polygon, Solana, Stellar, BNB) face active halts, our nodes trigger automated multi-chain failover sequences.</p>
+                </div>
+              `
+            }
+          }
+        };
+
+        const activeDoc = contents[type];
+        if(!activeDoc) return;
+
+        title.textContent = activeDoc.title[currentLanguage];
+        body.innerHTML = activeDoc.html[currentLanguage];
+        modal.classList.remove('hidden');
+        lucide.createIcons();
+      }
+
+      function closeLegalModal() {
+        const modal = document.getElementById('legal-demo-modal');
+        if(modal) {
+          modal.classList.add('hidden');
+        }
+      }
+
+      let currentTheme = localStorage.getItem('adm-theme-demo') || 'emerald-serene';
+
+      function setTheme(themeName) {
+        currentTheme = themeName;
+        localStorage.setItem('adm-theme-demo', themeName);
+        const htmlElement = document.documentElement;
+        htmlElement.removeAttribute('data-theme');
+        if (themeName !== 'clean-slate') {
+          htmlElement.setAttribute('data-theme', themeName);
+        }
+        
+        const labels = {
+          'clean-slate': 'Sleek',
+          'cosmic-dark': 'Cosmic',
+          'emerald-serene': 'Ecomint'
+        };
+        const textElement = document.getElementById('theme-indicator-text');
+        if (textElement) {
+          textElement.textContent = labels[themeName] || 'Sleek';
+        }
+      }
+
+      function toggleThemeDropdown() {
+        const dropdown = document.getElementById('demo-theme-dropdown');
+        if (dropdown) {
+          dropdown.classList.toggle('hidden');
+        }
+      }
+
+      function mobileToggleTheme() {
+        const themeOrder = ['clean-slate', 'cosmic-dark', 'emerald-serene'];
+        let nextIndex = (themeOrder.indexOf(currentTheme) + 1) % themeOrder.length;
+        setTheme(themeOrder[nextIndex]);
+      }
+
+      window.addEventListener('click', (e) => {
+        const toggleBtn = document.getElementById('demo-theme-toggle');
+        const dropdown = document.getElementById('demo-theme-dropdown');
+        if (toggleBtn && dropdown && !toggleBtn.contains(e.target) && !dropdown.contains(e.target)) {
+          dropdown.classList.add('hidden');
+        }
+      });
+
+      window.addEventListener('DOMContentLoaded', () => {
+        setTheme(currentTheme);
+        document.getElementById('footer-year').textContent = new Date().getFullYear();
+        renderDynamicLists();
+        toggleLanguage(); // Match primary default placeholders and list translations
+        initCookieConsentDemo();
+      });
+
+      function initCookieConsentDemo() {
+        const consent = localStorage.getItem('inadm-cookie-consent-demo');
+        const banner = document.getElementById('demo-cookie-banner');
+        if (!consent && banner) {
+          banner.classList.remove('hidden');
+          updateCookieLanguage();
+        }
+      }
+
+      function acceptOrRejectCookiesDemo(val) {
+        localStorage.setItem('inadm-cookie-consent-demo', val);
+        const banner = document.getElementById('demo-cookie-banner');
+        if (banner) {
+          banner.classList.add('hidden');
+        }
+      }
+
+      function updateCookieLanguage() {
+        const titleEl = document.getElementById('cookie-title-text');
+        const bodyEl = document.getElementById('cookie-body-text');
+        const btnReject = document.getElementById('btn-cookies-reject-demo');
+        const btnAccept = document.getElementById('btn-cookies-accept-demo');
+        
+        if (currentLanguage === 'PT') {
+          if (titleEl) titleEl.textContent = 'Preferências de Cookies';
+          if (bodyEl) bodyEl.textContent = 'Nós utilizamos cookies para otimizar sua experiência, analisar tráfego e garantir conformidade de segurança (LGPD Brasil, GDPR Europa e CCPA América do Norte). Você pode escolher aceitar ou rejeitar.';
+          if (btnReject) btnReject.textContent = 'Rejeitar';
+          if (btnAccept) btnAccept.textContent = 'Aceitar';
+        } else {
+          if (titleEl) titleEl.textContent = 'Cookie Preferences';
+          if (bodyEl) bodyEl.textContent = 'We use cookies to optimize your experience, analyze traffic, and ensure safety compliance (LGPD Brazil, GDPR Europe, and CCPA North America). You can choose to accept or reject.';
+          if (btnReject) btnReject.textContent = 'Reject';
+          if (btnAccept) btnAccept.textContent = 'Accept';
+        }
+      }
+    </script>
+  </body>
+</html>
